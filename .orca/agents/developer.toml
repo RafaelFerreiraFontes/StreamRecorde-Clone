@@ -1,0 +1,67 @@
+# Adapted from Treasure-Hunters-PixelFrog: developer.toml.
+# Governance: .github/tasks/Roadmap.md. Role scope is not native sandbox enforcement.
+[agent]
+id = "developer"
+role = "developer"
+display_name = "Developer"
+enabled = true
+
+[provider]
+cli = "claude"
+orca_agent = "claude"
+model = "claude-haiku-5-5"
+cli_model = "claude-haiku-5-5"
+route = "default"
+reasoning_effort = "medium"
+availability = "catalog_confirmed"
+
+[execution]
+mode = "worktree"
+max_parallel = 1
+read_only_default = false
+permission_approval = "human_only"
+integration_approval = "human_only"
+
+[lifecycle]
+mode = "per_step"
+holds_execution_slot = true
+accepts_user_input_while_running = false
+
+[sequence]
+position = 3
+next = "reviewer"
+fixing_target = "developer"
+replan_target = "coordinator"
+
+[invocation]
+executable = "claude"
+mode = "non_interactive"
+prompt_delivery = "argv"
+cwd = "{worktree}"
+command = ["claude","--print","--output-format","json","--model","{model}","--effort","{effort}","--permission-mode","manual","--permission-prompts","host","--add-dir","{worktree}","{prompt}"]
+blocks_on_enter = false
+human_permission_channel_required = true
+
+[questions]
+answers_worker_questions = false
+questions_file = ".github/tasks/task-{task}-questions.md"
+on_question = "write_or_output_and_exit"
+blocked_marker = "BLOCKED: <id>"
+
+[scope]
+can = ["implement_allowed_files","focused_tests","objective_validation","fix_returned_findings","write_dev_report"]
+cannot = ["approve_permissions","change_provider_without_user","bypass_or_yolo","deploy","touch_operational_installation","edit_original_checkout","change_governance_without_user","write_state","sync_active_wave_status","commit","push","merge_other_task","merge_own_task","review_own_work"]
+writable_paths = ["<handoff-allowed-files>",".github/tasks/task-{task}-dev-report.md",".github/tasks/task-{task}-questions.md","<task-authorized-evidence>"]
+
+[tools]
+allowed = ["editor_worktree","shell_worktree","test_runner"]
+
+[routing_policy]
+priority = 3
+provider_change = "ask_user"
+quota_guard = "report_and_wait"
+max_returns_per_task = 3
+
+[skills]
+required = ["streamrecorder-code-quality"]
+optional = ["select_by_affected_boundary"]

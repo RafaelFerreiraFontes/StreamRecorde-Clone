@@ -1,0 +1,21 @@
+# StreamRecorder Clone: workflow metadata and Orca configuration.
+# Keep this requested filename identical to orca.yaml (the native Orca filename).
+# Project/agents metadata guides the repository workflow; it is not a native permission engine.
+project:
+  name: StreamRecorder Clone
+  base_branch: master
+  mode: local-first
+worktree:
+  # Runtime data, .env and dependencies must not be shared across worktrees.
+  sharedDirectories: []
+scripts:
+  setup: ""
+agents:
+  config_dir: .orca/agents
+  roadmap: .github/tasks/Roadmap.md
+  state_file: .github/tasks/state.json
+  max_parallel: 1
+  max_returns_per_task: 3
+  model_change: ask_user
+  permission_approval: human_only
+  integration_approval: human_only

@@ -1,0 +1,68 @@
+# Adapted from Treasure-Hunters-PixelFrog: reviewer.toml.
+# Governance: .github/tasks/Roadmap.md. Role scope is not native sandbox enforcement.
+[agent]
+id = "reviewer"
+role = "reviewer"
+display_name = "Reviewer"
+enabled = true
+
+[provider]
+cli = "codex"
+orca_agent = "codex"
+model = "gpt-6.1-terra"
+cli_model = "gpt-6.1-terra"
+route = "default"
+reasoning_effort = "high"
+availability = "catalog_confirmed"
+
+[execution]
+mode = "worktree"
+max_parallel = 1
+read_only_default = true
+permission_approval = "human_only"
+integration_approval = "human_only"
+
+[lifecycle]
+mode = "per_step"
+holds_execution_slot = true
+accepts_user_input_while_running = false
+
+[sequence]
+position = 4
+next = "qa"
+fixing_target = "developer"
+replan_target = "coordinator"
+
+[invocation]
+executable = "codex"
+mode = "non_interactive"
+prompt_delivery = "argv"
+cwd = "{worktree}"
+command = ["codex","--ask-for-approval","on-request","exec","--model","{model}","--config","model_reasoning_effort=\"{effort}\"","--cd","{worktree}","--sandbox","read-only","--json","--output-last-message","{last_message}","{prompt}"]
+blocks_on_enter = false
+human_permission_channel_required = true
+report_delivery = "stdout_capture_by_orchestrator"
+
+[questions]
+answers_worker_questions = false
+questions_file = ".github/tasks/task-{task}-questions.md"
+on_question = "output_and_exit"
+blocked_marker = "BLOCKED: <id>"
+
+[scope]
+can = ["review_diff","verify_evidence","classify_blocking_or_reservation","return_readonly_report_and_questions"]
+cannot = ["approve_permissions","change_provider_without_user","bypass_or_yolo","deploy","touch_operational_installation","edit_original_checkout","change_governance_without_user","write_state","sync_active_wave_status","commit","push","merge_other_task","merge_own_task","edit_application_code","write_any_repo_file","run_mutating_checks"]
+writable_paths = []
+
+[tools]
+allowed = ["read_repo","git_diff","read_task_reports"]
+
+[routing_policy]
+priority = 4
+provider_change = "ask_user"
+quota_guard = "report_and_wait"
+max_returns_per_task = 3
+
+[skills]
+required = ["streamrecorder-review-gate","streamrecorder-code-quality"]
+optional = ["select_by_affected_boundary"]
