@@ -1,0 +1,77 @@
+# Adapted from Treasure-Hunters-PixelFrog: orchestrator.toml.
+# Governance: .github/tasks/Roadmap.md. Role scope is not native sandbox enforcement.
+[agent]
+id = "orchestrator"
+role = "orchestrator"
+display_name = "Orchestrator"
+enabled = true
+
+[provider]
+cli = "codex"
+orca_agent = "codex"
+model = "gpt-6.2-sol"
+cli_model = "gpt-6.2-sol"
+route = "default"
+reasoning_effort = "medium"
+availability = "catalog_confirmed"
+
+[execution]
+mode = "control"
+max_parallel = 1
+read_only_default = false
+permission_approval = "human_only"
+integration_approval = "human_only"
+
+[lifecycle]
+mode = "on_demand"
+holds_execution_slot = true
+accepts_user_input_while_running = false
+
+[sequence]
+position = 2
+next = "developer"
+fixing_target = "none"
+replan_target = "none"
+
+[invocation]
+executable = "codex"
+mode = "non_interactive"
+prompt_delivery = "argv"
+cwd = "{worktree}"
+command = ["codex","--ask-for-approval","on-request","exec","--model","{model}","--config","model_reasoning_effort=\"{effort}\"","--cd","{worktree}","--sandbox","workspace-write","--json","--output-last-message","{last_message}","{prompt}"]
+blocks_on_enter = false
+human_permission_channel_required = true
+
+[questions]
+answers_worker_questions = false
+questions_file = ".github/tasks/task-{task}-questions.md"
+on_question = "write_or_output_and_exit"
+blocked_marker = "BLOCKED: <id>"
+
+[state]
+file = ".github/tasks/state.json"
+template = ".github/tasks/state.template.json"
+format = "json"
+write_method = "json_dump"
+validate_after_write = "json.load"
+atomic_replace = true
+branch_source = "git_verified_ref"
+
+[scope]
+can = ["create_git_worktree","remove_clean_merged_worktree","write_state","sync_active_wave_status","write_handoff","capture_worker_output_verbatim","restart_infra_failure","commit_or_push_with_user_approval","merge_other_task_with_user_approval"]
+cannot = ["approve_permissions","change_provider_without_user","bypass_or_yolo","deploy","touch_operational_installation","edit_original_checkout","change_governance_without_user","merge_own_task","edit_application_code"]
+writable_paths = [".github/tasks/state.json",".github/tasks/task-{task}-handoff.md",".github/tasks/task-{task}-questions.md",".github/tasks/task-{task}-review.md","<active-task-status-frontmatter>","<active-wave-readme-status>"]
+
+[tools]
+allowed = ["git_worktree","orca_cli","write_state","capture_worker_output","git_integration_with_user_approval"]
+
+[routing_policy]
+priority = 2
+provider_change = "ask_user"
+quota_guard = "report_and_wait"
+max_returns_per_task = 3
+merge_other_task = "ask_user"
+
+[skills]
+required = ["streamrecorder-task-preflight"]
+optional = ["select_by_affected_boundary"]

@@ -1,0 +1,67 @@
+# Adapted from Treasure-Hunters-PixelFrog: qa.toml.
+# Governance: .github/tasks/Roadmap.md. Role scope is not native sandbox enforcement.
+[agent]
+id = "qa"
+role = "qa"
+display_name = "QA"
+enabled = true
+
+[provider]
+cli = "agy"
+orca_agent = "antigravity"
+model = "gemini-4-neon"
+cli_model = "gemini-4-neon-low"
+route = "default"
+reasoning_effort = "low"
+availability = "catalog_confirmed"
+
+[execution]
+mode = "worktree"
+max_parallel = 1
+read_only_default = true
+permission_approval = "human_only"
+integration_approval = "human_only"
+
+[lifecycle]
+mode = "per_step"
+holds_execution_slot = true
+accepts_user_input_while_running = false
+
+[sequence]
+position = 5
+next = "gate"
+fixing_target = "developer"
+replan_target = "coordinator"
+
+[invocation]
+executable = "agy"
+mode = "non_interactive"
+prompt_delivery = "argv"
+cwd = "{worktree}"
+command = ["agy","--print","--output-format","json","--disable-slash-commands","--print-timeout","0","--model","{cli_model}","--effort","{effort}","--sandbox","--add-dir","{worktree}","{prompt}"]
+blocks_on_enter = false
+human_permission_channel_required = true
+
+[questions]
+answers_worker_questions = false
+questions_file = ".github/tasks/task-{task}-questions.md"
+on_question = "write_or_output_and_exit"
+blocked_marker = "BLOCKED: <id>"
+
+[scope]
+can = ["run_isolated_tests","confirm_review_reservations","verify_acceptance_and_regressions","write_qa_and_evidence"]
+cannot = ["approve_permissions","change_provider_without_user","bypass_or_yolo","deploy","touch_operational_installation","edit_original_checkout","change_governance_without_user","write_state","sync_active_wave_status","commit","push","merge_other_task","merge_own_task","edit_application_code","correct_implementation"]
+writable_paths = [".github/tasks/task-{task}-qa.md",".github/tasks/task-{task}-questions.md",".github/tasks/evidence/task-{task}-*"]
+
+[tools]
+allowed = ["test_runner","isolated_docker","log_capture","screenshot"]
+
+[routing_policy]
+priority = 5
+provider_change = "ask_user"
+quota_guard = "report_and_wait"
+max_returns_per_task = 3
+
+[skills]
+required = ["streamrecorder-review-gate","streamrecorder-code-quality"]
+optional = ["select_by_affected_boundary"]

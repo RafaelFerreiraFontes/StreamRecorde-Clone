@@ -1,0 +1,69 @@
+# Adapted from Treasure-Hunters-PixelFrog: gate.toml.
+# Governance: .github/tasks/Roadmap.md. Role scope is not native sandbox enforcement.
+[agent]
+id = "gate"
+role = "gate"
+display_name = "Gate"
+enabled = true
+
+[provider]
+cli = "agy"
+orca_agent = "antigravity"
+model = "gemini-4-hydrogen"
+cli_model = "gemini-4-hydrogen-low"
+route = "default"
+reasoning_effort = "low"
+availability = "catalog_confirmed"
+
+[execution]
+mode = "control"
+max_parallel = 1
+read_only_default = true
+permission_approval = "human_only"
+integration_approval = "human_only"
+
+[lifecycle]
+mode = "per_step"
+holds_execution_slot = true
+accepts_user_input_while_running = false
+
+[sequence]
+position = 6
+next = "orchestrator"
+fixing_target = "developer"
+replan_target = "coordinator"
+
+[invocation]
+executable = "agy"
+mode = "non_interactive"
+prompt_delivery = "argv"
+cwd = "{worktree}"
+command = ["agy","--print","--output-format","json","--disable-slash-commands","--print-timeout","0","--model","{cli_model}","--effort","{effort}","--sandbox","--add-dir","{worktree}","{prompt}"]
+blocks_on_enter = false
+human_permission_channel_required = true
+
+[questions]
+answers_worker_questions = false
+questions_file = ".github/tasks/task-{task}-questions.md"
+on_question = "write_or_output_and_exit"
+blocked_marker = "BLOCKED: <id>"
+
+[scope]
+can = ["technical_verdict","return_fixing","return_replan","record_nonblocking_reservations","merge_own_task_with_user_approval"]
+cannot = ["approve_permissions","change_provider_without_user","bypass_or_yolo","deploy","touch_operational_installation","edit_original_checkout","change_governance_without_user","write_state","sync_active_wave_status","commit","push","merge_other_task","edit_application_code","correct_implementation"]
+writable_paths = [".github/tasks/task-{task}-gate.md",".github/tasks/task-{task}-questions.md"]
+
+[tools]
+allowed = ["read_task_reports","git_diff","git_merge_own_task_with_user_approval"]
+
+[routing_policy]
+priority = 6
+provider_change = "ask_user"
+quota_guard = "report_and_wait"
+max_returns_per_task = 3
+merge_own_task = "ask_user"
+merge_other_task = "forbidden"
+
+[skills]
+required = ["streamrecorder-review-gate"]
+optional = ["select_by_affected_boundary"]

@@ -1,0 +1,66 @@
+# Adapted from Treasure-Hunters-PixelFrog: coordinator.toml.
+# Governance: .github/tasks/Roadmap.md. Role scope is not native sandbox enforcement.
+[agent]
+id = "coordinator"
+role = "coordinator"
+display_name = "Coordinator"
+enabled = true
+
+[provider]
+cli = "claude"
+orca_agent = "claude"
+model = "claude-sonnet-5-5"
+cli_model = "claude-sonnet-5-5"
+route = "default"
+reasoning_effort = "high"
+availability = "catalog_confirmed"
+
+[execution]
+mode = "control"
+max_parallel = 1
+read_only_default = true
+permission_approval = "human_only"
+integration_approval = "human_only"
+
+[lifecycle]
+mode = "continuous"
+holds_execution_slot = false
+accepts_user_input_while_running = true
+
+[sequence]
+position = 1
+next = "orchestrator"
+fixing_target = "none"
+replan_target = "none"
+
+[invocation]
+executable = "claude"
+mode = "interactive"
+prompt_delivery = "user"
+cwd = "{worktree}"
+launch = ["claude","--model","{model}","--effort","{effort}","--permission-mode","manual"]
+blocks_on_enter = true
+human_permission_channel_required = true
+
+[questions]
+answers_worker_questions = true
+questions_file = ".github/tasks/task-{task}-questions.md"
+escalates_to_user = ["permission", "provider_or_model", "scope_or_cost", "commit", "push", "merge", "deploy", "third_return"]
+
+[scope]
+can = ["plan_task","record_user_decisions","coordinate_workers","escalate","close_accepted_task"]
+cannot = ["approve_permissions","change_provider_without_user","bypass_or_yolo","deploy","touch_operational_installation","edit_original_checkout","change_governance_without_user","write_state","sync_active_wave_status","commit","push","merge_other_task","merge_own_task","edit_application_code","execute_worker_stage"]
+writable_paths = [".github/tasks/task-{task}-spec.md",".github/tasks/task-{task}-plan.md",".github/tasks/task-{task}-questions.md"]
+
+[tools]
+allowed = ["read_repo","orca_cli","write_plan"]
+
+[routing_policy]
+priority = 1
+provider_change = "ask_user"
+quota_guard = "report_and_wait"
+max_returns_per_task = 3
+
+[skills]
+required = ["streamrecorder-task-preflight"]
+optional = ["select_by_affected_boundary"]

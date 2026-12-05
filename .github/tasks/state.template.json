@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "task": null,
+  "base_branch": null,
+  "base_sha": null,
+  "status": "planned",
+  "stage": "coordinator",
+  "returns": 0,
+  "active_worker": null,
+  "worktrees": [],
+  "pending_questions": [],
+  "human_approvals": [],
+  "events": []
+}
