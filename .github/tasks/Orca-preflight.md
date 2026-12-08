@@ -1,5 +1,7 @@
 # Orca migration preflight
 
+Historical migration record. The [post-SMOKE-001 hardening](../../docs/harness/hardening.md) supersedes runtime launch/readiness claims below: current readiness is BLOCKED, not certified by catalog/help checks. No historical SMOKE-001 evidence was sanitized or rewritten.
+
 Date: 2026-12-05. Base: local master and origin/master at 73b144b268965b76012e2258f5b888492aae5274. Original checkout was clean; migration uses a separate Git worktree and branch chore/orca-multiagent-workflow.
 
 ## Reference and local verification
@@ -27,4 +29,4 @@ The installed Orca implementation references `orca.yaml` for repository setup an
 
 The installed agy version changed from 1.5.24 to 1.5.25 during discovery; the model catalog was rechecked on 1.5.25 with the same outcome. Gemini 3.8 Flash was initially unavailable, so Gate was disabled. On 2026-12-05 the user explicitly authorized Gemini 4 Neon (low effort) for the more critical QA work and Gemini 4 Hydrogen (low effort) for Gate's simpler technical verdict. Both IDs and low-effort variants were rechecked using Orca and agy; Gate is now enabled. Model listing establishes catalog availability, not a successful generation or permission flow. A full workflow launch still requires verification of the human approval channel and single-turn execution. No worker launches, application runtime tests, live recordings, containers, integration or deployment are necessary for the configuration-only migration.
 
-Run the static validator and installed CLI checks from the isolated worktree. `--ready` should pass for all six enabled roles; any future disabled role must fail readiness.
+Run the static validator and installed CLI checks from the isolated worktree. `--ready` originally checked only catalog enablement. After SMOKE-001 it also requires a verified runtime adapter and currently exits 2 / BLOCKED for all six roles. Static validation without `--ready` may pass.

@@ -34,11 +34,16 @@ fixing_target = "developer"
 replan_target = "coordinator"
 
 [invocation]
+# Disabled candidate only. No verified runtime sandbox/human-channel adapter.
+launch_enabled = false
+launch_guard = "tools/scripts/harness_guard.py"
+candidate_status = "unsupported_no_human_channel"
+blocked_reason = "SANDBOX_UNVERIFIED: see docs/harness/hardening.md"
 executable = "codex"
 mode = "non_interactive"
 prompt_delivery = "argv"
 cwd = "{worktree}"
-command = ["codex","--ask-for-approval","on-request","exec","--model","{model}","--config","model_reasoning_effort=\"{effort}\"","--cd","{worktree}","--sandbox","read-only","--json","--output-last-message","{last_message}","{prompt}"]
+candidate_command = ["codex","--ask-for-approval","on-request","exec","--model","{model}","--config","model_reasoning_effort=\"{effort}\"","--cd","{worktree}","--sandbox","read-only","--json","--output-last-message","{last_message}","{prompt}"]
 blocks_on_enter = false
 human_permission_channel_required = true
 report_delivery = "stdout_capture_by_orchestrator"

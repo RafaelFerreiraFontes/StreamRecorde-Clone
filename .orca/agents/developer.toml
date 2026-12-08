@@ -34,11 +34,16 @@ fixing_target = "developer"
 replan_target = "coordinator"
 
 [invocation]
+# Disabled candidate only. No verified runtime sandbox/human-channel adapter.
+launch_enabled = false
+launch_guard = "tools/scripts/harness_guard.py"
+candidate_status = "unverified_effective_policy"
+blocked_reason = "SANDBOX_UNVERIFIED: see docs/harness/hardening.md"
 executable = "claude"
 mode = "non_interactive"
 prompt_delivery = "argv"
 cwd = "{worktree}"
-command = ["claude","--print","--output-format","json","--model","{model}","--effort","{effort}","--permission-mode","manual","--permission-prompts","host","--add-dir","{worktree}","{prompt}"]
+candidate_command = ["claude","--print","--output-format","json","--model","{model}","--effort","{effort}","--permission-mode","manual","--permission-prompts","host","--add-dir","{worktree}","{prompt}"]
 blocks_on_enter = false
 human_permission_channel_required = true
 

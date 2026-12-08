@@ -34,11 +34,16 @@ fixing_target = "none"
 replan_target = "none"
 
 [invocation]
+# Disabled candidate only. No verified runtime sandbox/human-channel adapter.
+launch_enabled = false
+launch_guard = "tools/scripts/harness_guard.py"
+candidate_status = "unsupported_no_human_channel"
+blocked_reason = "SANDBOX_UNVERIFIED: see docs/harness/hardening.md"
 executable = "codex"
 mode = "non_interactive"
 prompt_delivery = "argv"
 cwd = "{worktree}"
-command = ["codex","--ask-for-approval","on-request","exec","--model","{model}","--config","model_reasoning_effort=\"{effort}\"","--cd","{worktree}","--sandbox","workspace-write","--json","--output-last-message","{last_message}","{prompt}"]
+candidate_command = ["codex","--ask-for-approval","on-request","exec","--model","{model}","--config","model_reasoning_effort=\"{effort}\"","--cd","{worktree}","--sandbox","workspace-write","--json","--output-last-message","{last_message}","{prompt}"]
 blocks_on_enter = false
 human_permission_channel_required = true
 
@@ -58,9 +63,9 @@ atomic_replace = true
 branch_source = "git_verified_ref"
 
 [scope]
-can = ["create_git_worktree","remove_clean_merged_worktree","write_state","sync_active_wave_status","write_handoff","capture_worker_output_verbatim","restart_infra_failure","commit_or_push_with_user_approval","merge_other_task_with_user_approval"]
+can = ["create_git_worktree","remove_clean_merged_worktree","write_state","sync_active_wave_status","write_handoff","replicate_versioned_context","capture_worker_output_verbatim","restart_infra_failure","commit_or_push_with_user_approval","merge_other_task_with_user_approval"]
 cannot = ["approve_permissions","change_provider_without_user","bypass_or_yolo","deploy","touch_operational_installation","edit_original_checkout","change_governance_without_user","merge_own_task","edit_application_code"]
-writable_paths = [".github/tasks/state.json",".github/tasks/task-{task}-handoff.md",".github/tasks/task-{task}-questions.md",".github/tasks/task-{task}-review.md","<active-task-status-frontmatter>","<active-wave-readme-status>"]
+writable_paths = [".github/tasks/state.json",".github/tasks/task-{task}-handoff.md",".github/tasks/task-{task}-questions.md",".github/tasks/task-{task}-review.md",".github/tasks/context/task-{task}/<revision>/*","<active-task-status-frontmatter>","<active-wave-readme-status>"]
 
 [tools]
 allowed = ["git_worktree","orca_cli","write_state","capture_worker_output","git_integration_with_user_approval"]

@@ -3,7 +3,7 @@
 
 Adapted from Treasure-Hunters-PixelFrog tools/scripts/validate_agents.py.
 Default validates files and permissions; --cli also checks installed help.
---ready rejects disabled roles. Catalog availability must be checked separately
+--ready also blocks unverified runtime launchers (exit 2). Catalog availability must be checked separately
 before a real launch. No model invocation, Git mutation or state write.
 """
 from __future__ import annotations
@@ -30,6 +30,7 @@ EXPECTED_WRITES = {
     "coordinator": {".github/tasks/task-{task}-spec.md", ".github/tasks/task-{task}-plan.md", ".github/tasks/task-{task}-questions.md"},
     "orchestrator": {".github/tasks/state.json", ".github/tasks/task-{task}-handoff.md",
                      ".github/tasks/task-{task}-questions.md", ".github/tasks/task-{task}-review.md",
+                     ".github/tasks/context/task-{task}/<revision>/*",
                      "<active-task-status-frontmatter>", "<active-wave-readme-status>"},
     "developer": {"<handoff-allowed-files>", ".github/tasks/task-{task}-dev-report.md",
                   ".github/tasks/task-{task}-questions.md", "<task-authorized-evidence>"},
@@ -82,7 +83,12 @@ def validate_role(role: str, data: dict) -> list[str]:
     require(inv.get("executable") == CLIS[role] and inv.get("cwd") == "{worktree}", "Executable/cwd")
     require(inv.get("mode") == ("interactive" if coordinator else "non_interactive"), "Invocation mode")
     require(inv.get("human_permission_channel_required") is True, "Human permission channel")
-    args = inv.get("launch" if coordinator else "command", [])
+    require(inv.get("launch_enabled") is False, "No verified adapter: launch must remain disabled")
+    require(inv.get("launch_guard") == "tools/scripts/harness_guard.py", "Mandatory fail-closed guard")
+    expected_status = "unsupported_no_human_channel" if CLIS[role] == "codex" else "unverified_effective_policy"
+    require(inv.get("candidate_status") == expected_status and bool(inv.get("blocked_reason")), "Runtime blocker")
+    require("command" not in inv and "launch" not in inv, "Runnable direct template is prohibited")
+    args = inv.get("candidate_launch" if coordinator else "candidate_command", [])
     if not isinstance(args, list) or not args or not all(isinstance(arg, str) for arg in args):
         return errors + ["Invocation argv must be a nonempty string array"]
     # Reject additional flags/config overrides, including values that are not
@@ -193,12 +199,13 @@ def validate_files() -> list[str]:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--cli", action="store_true", help="Check installed help declarations")
-    parser.add_argument("--ready", action="store_true", help="Require all roles enabled")
+    parser.add_argument("--ready", action="store_true", help="Require catalog and verified runtime; unverified exits 2")
     opts = parser.parse_args()
     errors = []
     directory = ROOT / ".orca/agents"
     if {p.stem for p in directory.glob("*.toml")} != set(ORDER):
         errors.append("Expected exactly six agent TOMLs")
+    blocked = []
     inventories = {}
     if opts.cli:
         for cli in HELP_COMMANDS:
@@ -209,11 +216,14 @@ def main() -> int:
         data = tomllib.loads(path.read_text(encoding="utf-8"))
         findings = validate_role(role, data)
         if opts.cli:
-            argv = data["invocation"].get("command", data["invocation"].get("launch", []))
+            argv = data["invocation"].get("candidate_command", data["invocation"].get("candidate_launch", []))
             available = {flag for entry in inventories[CLIS[role]]["commands"].values() for flag in entry["flags"]}
             findings.extend(f"Flag absent in installed help: {arg}" for arg in argv if arg.startswith("--") and arg not in available)
         errors.extend(f"{role}: {finding}" for finding in findings)
         print(f"[{'FAIL' if findings else 'OK'}] {role}.toml")
+        if opts.ready and data["invocation"].get("launch_enabled") is not True:
+            blocked.append(role)
+            print(f"[BLOCKED] {role}: {data['invocation'].get('blocked_reason', 'unverified policy')}")
         if not data["agent"]["enabled"]:
             print(f"[BLOCKED] {role}: {data['agent']['disabled_reason']}")
             if opts.ready:
@@ -222,8 +232,8 @@ def main() -> int:
     for error in errors:
         print(f"[FAIL] {error}")
     if not errors:
-        print("[OK] TOML/YAML, sequence, permissions, state template and local links")
-    return int(bool(errors))
+        print("[OK] TOML/YAML, sequence, declared scope, state template and local links (not sandbox certification)")
+    return 1 if errors else 2 if blocked else 0
 
 
 if __name__ == "__main__":

@@ -15,6 +15,8 @@ import shutil
 import subprocess
 from pathlib import Path
 
+from harness_privacy import sanitize
+
 ROOT = Path(__file__).resolve().parents[2]
 CLIS = ("claude", "codex", "agy")
 HELP_COMMANDS = {"claude": ((),), "codex": ((), ("exec",)), "agy": ((),)}
@@ -48,16 +50,6 @@ def executable(cli: str) -> str:
     if Path(path).stem.lower() != cli or not Path(path).is_absolute():
         raise RuntimeError(f"{cli}: unexpected executable")
     return path
-
-
-def sanitize(output: str) -> str:
-    output = re.sub(r"\x1b\[[0-9;?]*[ -/]*[@-~]", "", output)
-    for home in {str(Path.home()), os.environ.get("USERPROFILE", "")}:
-        if home and len(home) > 3:
-            for variant in {home, home.replace("\\", "/")}:
-                output = re.sub(re.escape(variant), "<HOME>", output, flags=re.I)
-    output = re.sub(r"(?i)(?:sk-[\w-]{16,}|gh[pousr]_[\w]{20,}|AIza[\w-]{20,}|bearer\s+[\w.-]{20,})", "[REDACTED]", output)
-    return output
 
 
 def run_help(cli: str, *args: str) -> str:
