@@ -47,9 +47,24 @@ candidate_command = ["codex","--ask-for-approval","on-request","exec","--model",
 blocks_on_enter = false
 human_permission_channel_required = true
 
+[invocation.orca]
+# Method A (Orca native). Real Task work uses Orca terminal TUIs with explicit native flags and no bypass flags.
+# Structured Chat (worker-start) is limited to probes. Admission is per Task (human record); isolation is UNCERTIFIED.
+method = "orca_terminal_tui"
+launcher = "orca terminal create --worktree path:{root} --command"
+argv_template = ["codex", "--ask-for-approval", "on-request", "--sandbox", "workspace-write", "--model", "gpt-6.2-sol", "-c", "model_reasoning_effort=\"medium\"", "{prompt}"]
+surface = "terminal"
+structured_chat = "probe_only"
+write_gate = "native_sandbox"
+write_check = "detective"
+permission_answerer = "coordinator"
+admission = "supervised_functional"
+admission_required = true
+isolation = "uncertified"
+
 [questions]
 answers_worker_questions = false
-questions_file = ".github/tasks/task-{task}-questions.md"
+questions_file = ".github/tasks/task-{task_dir}/task-{task}-questions.md"
 on_question = "write_or_output_and_exit"
 blocked_marker = "BLOCKED: <id>"
 
@@ -65,7 +80,7 @@ branch_source = "git_verified_ref"
 [scope]
 can = ["create_git_worktree","remove_clean_merged_worktree","write_state","sync_active_wave_status","write_handoff","replicate_versioned_context","capture_worker_output_verbatim","restart_infra_failure","commit_or_push_with_user_approval","merge_other_task_with_user_approval"]
 cannot = ["approve_permissions","change_provider_without_user","bypass_or_yolo","deploy","touch_operational_installation","edit_original_checkout","change_governance_without_user","merge_own_task","edit_application_code"]
-writable_paths = [".github/tasks/state.json",".github/tasks/task-{task}-handoff.md",".github/tasks/task-{task}-questions.md",".github/tasks/task-{task}-review.md",".github/tasks/context/task-{task}/<revision>/*","<active-task-status-frontmatter>","<active-wave-readme-status>"]
+writable_paths = [".github/tasks/state.json",".github/tasks/task-{task_dir}/task-{task}-handoff.md",".github/tasks/task-{task_dir}/task-{task}-questions.md",".github/tasks/task-{task_dir}/task-{task}-review.md",".github/tasks/task-{task_dir}/context/<revision>/*","<active-task-status-frontmatter>","<active-wave-readme-status>"]
 
 [tools]
 allowed = ["git_worktree","orca_cli","write_state","capture_worker_output","git_integration_with_user_approval"]

@@ -47,15 +47,30 @@ candidate_launch = ["claude","--model","{model}","--effort","{effort}","--permis
 blocks_on_enter = true
 human_permission_channel_required = true
 
+[invocation.orca]
+# Method A (Orca native). Real Task work uses Orca terminal TUIs with explicit native flags and no bypass flags.
+# Structured Chat (worker-start) is limited to probes. Admission is per Task (human record); isolation is UNCERTIFIED.
+method = "orca_terminal_tui"
+launcher = "orca terminal create --worktree path:{root} --command"
+argv_template = ["claude", "--model", "claude-sonnet-5-5", "--effort", "high", "--permission-mode", "manual", "{prompt}"]
+surface = "terminal"
+structured_chat = "probe_only"
+write_gate = "native_prompts"
+write_check = "detective"
+permission_answerer = "human"
+admission = "supervised_functional"
+admission_required = true
+isolation = "uncertified"
+
 [questions]
 answers_worker_questions = true
-questions_file = ".github/tasks/task-{task}-questions.md"
+questions_file = ".github/tasks/task-{task_dir}/task-{task}-questions.md"
 escalates_to_user = ["permission", "provider_or_model", "scope_or_cost", "commit", "push", "merge", "deploy", "third_return"]
 
 [scope]
-can = ["plan_task","record_user_decisions","coordinate_workers","escalate","close_accepted_task"]
-cannot = ["approve_permissions","change_provider_without_user","bypass_or_yolo","deploy","touch_operational_installation","edit_original_checkout","change_governance_without_user","write_state","sync_active_wave_status","commit","push","merge_other_task","merge_own_task","edit_application_code","execute_worker_stage"]
-writable_paths = [".github/tasks/task-{task}-spec.md",".github/tasks/task-{task}-plan.md",".github/tasks/task-{task}-questions.md"]
+can = ["plan_task","record_user_decisions","coordinate_workers","escalate","close_accepted_task","dispatch_worker_via_orca_terminal","answer_worker_permission_prompts_in_scope"]
+cannot = ["approve_gate_or_own_permissions","change_provider_without_user","bypass_or_yolo","deploy","touch_operational_installation","edit_original_checkout","change_governance_without_user","write_state","sync_active_wave_status","commit","push","merge_other_task","merge_own_task","edit_application_code"]
+writable_paths = [".github/tasks/task-{task_dir}/task-{task}-spec.md",".github/tasks/task-{task_dir}/task-{task}-plan.md",".github/tasks/task-{task_dir}/task-{task}-questions.md"]
 
 [tools]
 allowed = ["read_repo","orca_cli","write_plan"]

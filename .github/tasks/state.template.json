@@ -1,6 +1,8 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "task": null,
+  "task_dir": null,
+  "artifact_layout": "task-dir",
   "base_branch": null,
   "base_sha": null,
   "status": "planned",
@@ -10,5 +12,12 @@
   "worktrees": [],
   "pending_questions": [],
   "human_approvals": [],
-  "events": []
+  "events": [],
+  "launch": {
+    "method": null,
+    "admissions": []
+  },
+  "dispatches": [],
+  "returns_log": [],
+  "continuations": []
 }

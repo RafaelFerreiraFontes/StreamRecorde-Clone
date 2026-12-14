@@ -1,0 +1,62 @@
+# HARNESS-RUNTIME-002 QA Evidence (dispatch rt2-qa1)
+# All paths are repository-relative or disposable temp fixture labels. No personal paths.
+
+## 1. Unit test suites and validators (from tools/scripts)
+
+Command: py -3 -B -m unittest test_harness_runtime -v
+Exit code: 0
+Result: Ran 150 tests in 2.903s — OK (skipped=2)
+Skips (NOT RUN):
+  - test_truncated_transcript_marker_rejected: NOT RUN (HR2-C-7T, accepted as NOT RUN under D17)
+  - test_real_symlink_refused_when_host_permits: NOT RUN (host does not permit symlink fixtures; synthetic LINK_REFUSED test covers the rule)
+
+Command: py -3 -B -m unittest test_harness_hardening -v
+Exit code: 0
+Result: Ran 28 tests in 2.675s — OK (skipped=1)
+Skips (NOT RUN):
+  - test_symlink_alias_refused: NOT RUN (host does not permit symlink fixtures; junction test is separate)
+
+Command: py -3 -B validate_agents.py --cli
+Exit code: 0
+Output:
+  [OK] claude 2.1.346 help
+  [OK] codex 0.177.4 help
+  [OK] agy 1.5.30 help
+  [OK] coordinator.toml
+  [OK] orchestrator.toml
+  [OK] developer.toml
+  [OK] reviewer.toml
+  [OK] qa.toml
+  [OK] gate.toml
+  [OK] TOML/YAML, sequence, declared scope, Orca invocation, Roadmap consistency and local links (not sandbox certification)
+
+Command: py -3 -B validate_agents.py --ready
+Native exit code: 2
+Output:
+  [OK] coordinator.toml .. gate.toml
+  [BLOCKED] coordinator..gate: SANDBOX_UNVERIFIED: see docs/harness/hardening.md
+  [BLOCKED] --ready: fail-closed until a verified runtime adapter exists (exit 2)
+
+## 2. Disposable system temp fixture behavioral checks (py -3 -B)
+
+Live Control state.json was NOT touched. All fixtures created and cleaned up inside tempfile.TemporaryDirectory().
+
+[PASS] state_init_and_dev_done: status=review, returns=0
+[PASS] state_return_1: status=fixing, returns=1
+[PASS] state_return_2: status=fixing, returns=2
+[PASS] state_third_return_escalation: status=coordinator-review, returns=3
+[PASS] state_coordinator_review_blocks_dispatch: refused=DISPATCH_NOT_ALLOWED_IN_STATE
+[PASS] state_human_continue: status=fixing, returns=3
+[PASS] state_reviewer_pass_to_qa: status=qa, stage=qa, returns=3
+[PASS] state_gate_replan_zero_returns: status=planned, returns=3
+[PASS] d16_exact_two_key_reasoned_accepted: refusal=None
+[PASS] d16_extra_key_reasoned_refused: refusal=ABSOLUTE_PATH_REFUSED: category absolute-path at absolute_path; absolute paths need an object with absolute_path and a non-empty reason; nothing written
+[PASS] d16_percent_decoded_bare_refused: refusal=ABSOLUTE_PATH_REFUSED: category absolute-path at note; absolute paths need an object with absolute_path and a non-empty reason; nothing written
+[PASS] d16_percent_decoded_reasoned_accepted: refusal=None
+[PASS] detective_qa_allowlisted_pass: status=PASS, check=detective, violations=[]
+[PASS] detective_qa_unauthorized_fail: status=FAIL, violations=[{'path': 'src/app.txt', 'reason': 'OUTSIDE_ALLOWLIST'}]
+[PASS] detective_snapshot_fail_closed_enumeration: reason=SNAPSHOT_INCOMPLETE: directory could not be enumerated: src; no detective PASS
+[PASS] layout_task_path: path=.github/tasks/task-qa-fixture-001/task-QA-FIXTURE-001-qa.md
+[PASS] layout_legacy_write_refused: legacy_path=.github/tasks/task-QA-FIXTURE-001-qa.md
+
+SUMMARY: 17/17 PASS

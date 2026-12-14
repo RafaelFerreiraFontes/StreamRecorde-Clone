@@ -47,16 +47,32 @@ candidate_command = ["agy","--print","--output-format","json","--disable-slash-c
 blocks_on_enter = false
 human_permission_channel_required = true
 
+[invocation.orca]
+# Method A (Orca native). Real Task work uses Orca terminal TUIs with explicit native flags and no bypass flags.
+# Structured Chat (worker-start) is limited to probes. Admission is per Task (human record); isolation is UNCERTIFIED.
+# agy --sandbox restricts the terminal tool only; file edits are auto-approved at any path (probe O4). Gate prompts go to the human.
+method = "orca_terminal_tui"
+launcher = "orca terminal create --worktree path:{root} --command"
+argv_template = ["agy", "--sandbox", "--model", "gemini-4-hydrogen-low", "--effort", "low", "-i", "{prompt}"]
+surface = "terminal"
+structured_chat = "probe_only"
+write_gate = "none"
+write_check = "detective"
+permission_answerer = "human"
+admission = "supervised_functional"
+admission_required = true
+isolation = "uncertified"
+
 [questions]
 answers_worker_questions = false
-questions_file = ".github/tasks/task-{task}-questions.md"
+questions_file = ".github/tasks/task-{task_dir}/task-{task}-questions.md"
 on_question = "write_or_output_and_exit"
 blocked_marker = "BLOCKED: <id>"
 
 [scope]
 can = ["technical_verdict","return_fixing","return_replan","record_nonblocking_reservations","merge_own_task_with_user_approval"]
 cannot = ["approve_permissions","change_provider_without_user","bypass_or_yolo","deploy","touch_operational_installation","edit_original_checkout","change_governance_without_user","write_state","sync_active_wave_status","commit","push","merge_other_task","edit_application_code","correct_implementation"]
-writable_paths = [".github/tasks/task-{task}-gate.md",".github/tasks/task-{task}-questions.md"]
+writable_paths = [".github/tasks/task-{task_dir}/task-{task}-gate.md",".github/tasks/task-{task_dir}/task-{task}-questions.md"]
 
 [tools]
 allowed = ["read_task_reports","git_diff","git_merge_own_task_with_user_approval"]

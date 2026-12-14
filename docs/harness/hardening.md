@@ -3,6 +3,8 @@
 Status: **BLOCKED for real worker execution**. Static tests cannot certify a provider sandbox.
 This document supersedes launch/readiness claims in the historical migration preflight.
 
+Method A (Orca native orchestration) is now the execution method for real Task work: workers run as Orca terminal TUIs under per-Task supervised admission (`SUPERVISED_FUNCTIONAL`, isolation `UNCERTIFIED`). The operating guide, command table and probe findings are in [the Orca native guide](orca-native.md). The launch blocker and the requirements below still stand: the guard launches nothing and `--ready` exits 2.
+
 ## Launcher and permissions (INC-1)
 
 The sole supported repository entry point is the preflight in
@@ -31,6 +33,8 @@ build tested here. No installation or global policy was changed.
 - A local attempt to inspect a platform sandbox alias was interpreted by Codex as a
   sandbox command and failed with CreateRestrictedToken 87. It supplies no working
   adapter or human-channel evidence. No provider inference was executed in hardening.
+
+**Refresh 2026-12-14.** The installed and mapped versions are now Orca **1.4.310**, Claude Code **2.1.346**, Codex **0.177.4** and agy **1.5.30** (user-registered CLI maps; decision D17). The 2026-12-08 discovery text above stays as history and its versions are not rewritten. The three new flags in the maps, Claude `--allow-account-switch` and Codex `--cloud` and `--env`, are not used or approved by HARNESS-RUNTIME-002 and are not added to any TOML.
 
 Before a future adapter can be enabled, implement and independently demonstrate,
 in disposable fixtures, all of: exact provider/model/effort, resolved effective

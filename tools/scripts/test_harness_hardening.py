@@ -323,6 +323,14 @@ class Configuration(unittest.TestCase):
         for role in ORDER:
             data = tomllib.loads((ROOT / ".orca/agents" / (role + ".toml")).read_text(encoding="utf-8"))
             self.assertEqual(validate_role(role, data), [])
+            # Method A contract: every role declares the Orca terminal TUI invocation and stays UNCERTIFIED.
+            orca = data["invocation"]["orca"]
+            self.assertEqual(orca["method"], "orca_terminal_tui")
+            self.assertEqual(orca["admission"], "supervised_functional")
+            self.assertEqual(orca["isolation"], "uncertified")
+            self.assertIs(orca["admission_required"], True)
+            self.assertIs(data["invocation"]["launch_enabled"], False)
+            self.assertNotIn("execute_worker_stage", repr(data))
         self.assertEqual(validate_files(), [])
 
     def test_bypass_and_false_readiness_are_rejected(self):

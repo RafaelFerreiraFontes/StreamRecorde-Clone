@@ -48,9 +48,26 @@ blocks_on_enter = false
 human_permission_channel_required = true
 report_delivery = "stdout_capture_by_orchestrator"
 
+[invocation.orca]
+# Method A (Orca native). Real Task work uses Orca terminal TUIs with explicit native flags and no bypass flags.
+# Structured Chat (worker-start) is limited to probes. Admission is per Task (human record); isolation is UNCERTIFIED.
+# Reviewer is read-only by instruction and the detective write-check only; the structured-chat read-only property is UNCERTIFIED.
+method = "orca_terminal_tui"
+launcher = "orca terminal create --worktree path:{root} --command"
+argv_template = ["codex", "--ask-for-approval", "on-request", "--sandbox", "read-only", "--model", "gpt-6.1-terra", "-c", "model_reasoning_effort=\"high\"", "{prompt}"]
+surface = "terminal"
+structured_chat = "probe_only"
+write_gate = "native_sandbox"
+write_check = "detective"
+report_capture = "provider_session_record_hash_checked"
+permission_answerer = "coordinator"
+admission = "supervised_functional"
+admission_required = true
+isolation = "uncertified"
+
 [questions]
 answers_worker_questions = false
-questions_file = ".github/tasks/task-{task}-questions.md"
+questions_file = ".github/tasks/task-{task_dir}/task-{task}-questions.md"
 on_question = "output_and_exit"
 blocked_marker = "BLOCKED: <id>"
 

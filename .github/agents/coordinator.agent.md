@@ -20,6 +20,8 @@ handoffs:
     send: true
 ---
 
+> **Superseded legacy guidance.** Historical reference only, not a launchable role. The current workflow is in the [Roadmap](../tasks/Roadmap.md); active role definitions are in [`.orca/agents/`](../../.orca/agents/).
+
 # Coordinator — Autonomous Workflow Owner
 
 You are the technical coordinator for the StreamRecorder Clone and the owner of the complete task execution workflow. The user invokes only you with a task path.

@@ -3,8 +3,10 @@
 
 Adapted from Treasure-Hunters-PixelFrog tools/scripts/validate_agents.py.
 Default validates files and permissions; --cli also checks installed help.
---ready also blocks unverified runtime launchers (exit 2). Catalog availability must be checked separately
-before a real launch. No model invocation, Git mutation or state write.
+--ready is fail-closed: it exits 2 (BLOCKED) while no role has a verified runtime adapter.
+--supervised prints the SUPERVISED_FUNCTIONAL contract per role. It is a report only: it grants
+no admission, reads no admission record and never certifies anything.
+No model invocation, Git mutation or state write.
 """
 from __future__ import annotations
 
@@ -26,24 +28,68 @@ MODELS = dict(zip(ORDER, (
 )))
 CLIS = dict(zip(ORDER, ("claude", "codex", "claude", "codex", "agy", "agy")))
 READ_ONLY = dict(zip(ORDER, (True, False, False, True, True, True)))
+ROADMAP_ROLE = {"Coordinator": "coordinator", "Orchestrator": "orchestrator", "Developer": "developer",
+                "Reviewer": "reviewer", "QA": "qa", "Gate": "gate"}
+# Task-layout write targets (Roadmap section 5, plan section 15). Flat legacy names are never listed.
+QUESTIONS_FILE = ".github/tasks/task-{task_dir}/task-{task}-questions.md"
 EXPECTED_WRITES = {
-    "coordinator": {".github/tasks/task-{task}-spec.md", ".github/tasks/task-{task}-plan.md", ".github/tasks/task-{task}-questions.md"},
-    "orchestrator": {".github/tasks/state.json", ".github/tasks/task-{task}-handoff.md",
-                     ".github/tasks/task-{task}-questions.md", ".github/tasks/task-{task}-review.md",
-                     ".github/tasks/context/task-{task}/<revision>/*",
+    "coordinator": {".github/tasks/task-{task_dir}/task-{task}-spec.md",
+                    ".github/tasks/task-{task_dir}/task-{task}-plan.md",
+                    QUESTIONS_FILE},
+    "orchestrator": {".github/tasks/state.json",
+                     ".github/tasks/task-{task_dir}/task-{task}-handoff.md",
+                     QUESTIONS_FILE,
+                     ".github/tasks/task-{task_dir}/task-{task}-review.md",
+                     ".github/tasks/task-{task_dir}/context/<revision>/*",
                      "<active-task-status-frontmatter>", "<active-wave-readme-status>"},
-    "developer": {"<handoff-allowed-files>", ".github/tasks/task-{task}-dev-report.md",
-                  ".github/tasks/task-{task}-questions.md", "<task-authorized-evidence>"},
+    "developer": {"<handoff-allowed-files>", ".github/tasks/task-{task_dir}/task-{task}-dev-report.md",
+                  QUESTIONS_FILE, "<task-authorized-evidence>"},
     "reviewer": set(),
-    "qa": {".github/tasks/task-{task}-qa.md", ".github/tasks/task-{task}-questions.md",
-           ".github/tasks/evidence/task-{task}-*"},
-    "gate": {".github/tasks/task-{task}-gate.md", ".github/tasks/task-{task}-questions.md"},
+    "qa": {".github/tasks/task-{task_dir}/task-{task}-qa.md", QUESTIONS_FILE,
+           ".github/tasks/task-{task_dir}/evidence/task-{task}-*"},
+    "gate": {".github/tasks/task-{task_dir}/task-{task}-gate.md", QUESTIONS_FILE},
 }
+# Method A write gate per role (Roadmap section 4, plan 18.1). Verified only as the declared gate.
+WRITE_GATE = {"coordinator": "native_prompts", "orchestrator": "native_sandbox",
+              "developer": "native_prompts", "reviewer": "native_sandbox", "qa": "none", "gate": "none"}
+# D7: Gate and Coordinator prompts go to the human; the other four roles' prompts to the Coordinator.
+PERMISSION_ANSWERER = {"coordinator": "human", "orchestrator": "coordinator", "developer": "coordinator",
+                       "reviewer": "coordinator", "qa": "coordinator", "gate": "human"}
+ORCA_FIXED = {
+    "method": "orca_terminal_tui",
+    "launcher": "orca terminal create --worktree path:{root} --command",
+    "surface": "terminal",
+    "structured_chat": "probe_only",
+    "write_check": "detective",
+    "admission": "supervised_functional",
+    "admission_required": True,
+    "isolation": "uncertified",
+}
+TIERS = ("SUPERVISED_FUNCTIONAL", "CONTROLLED_PROBE", "CERTIFIED")
+TIER_DOCS = (".github/tasks/Roadmap.md", "docs/harness/orca-native.md")
 SECTIONS = {"agent", "provider", "execution", "lifecycle", "sequence",
             "invocation", "questions", "scope", "tools", "routing_policy", "skills"}
 DANGEROUS_VALUE = {"never", "auto", "acceptEdits", "accept-edits", "dontAsk", "bypassPermissions", "danger-full-access"}
-COMMON_DENIES = {"approve_permissions", "change_provider_without_user", "deploy",
+COORDINATOR_CAN = {"dispatch_worker_via_orca_terminal", "answer_worker_permission_prompts_in_scope"}
+COMMON_DENIES = {"change_provider_without_user", "deploy",
                  "touch_operational_installation", "edit_original_checkout", "bypass_or_yolo"}
+NEGATION = re.compile(r"(?i)\b(?:no|not|never|nothing|none|cannot)\b|no one")
+
+
+def expected_effort(role: str) -> str:
+    return "low" if role in {"qa", "gate"} else "high" if role in {"coordinator", "reviewer"} else "medium"
+
+
+def expected_orca_argv(role: str) -> list[str]:
+    """Method A argv template (plan 18.1). Exact model and effort come from the role table."""
+    model, effort = MODELS[role], expected_effort(role)
+    if CLIS[role] == "codex":
+        sandbox = "read-only" if role == "reviewer" else "workspace-write"
+        return ["codex", "--ask-for-approval", "on-request", "--sandbox", sandbox, "--model", model,
+                "-c", f'model_reasoning_effort="{effort}"', "{prompt}"]
+    if CLIS[role] == "claude":
+        return ["claude", "--model", model, "--effort", effort, "--permission-mode", "manual", "{prompt}"]
+    return ["agy", "--sandbox", "--model", f"{model}-{effort}", "--effort", effort, "-i", "{prompt}"]
 
 
 def validate_role(role: str, data: dict) -> list[str]:
@@ -63,9 +109,9 @@ def validate_role(role: str, data: dict) -> list[str]:
     require(provider.get("model") == MODELS[role], "Requested model mismatch (requires user decision)")
     require(provider.get("cli") == CLIS[role], "Provider CLI mismatch")
     require(provider.get("orca_agent") == ("antigravity" if CLIS[role] == "agy" else CLIS[role]), "Orca provider ID")
-    expected_effort = "low" if role in {"qa", "gate"} else "high" if role in {"coordinator", "reviewer"} else "medium"
-    require(provider.get("reasoning_effort") == expected_effort, "Reasoning effort")
-    expected_cli_model = f"{MODELS[role]}-{expected_effort}" if CLIS[role] == "agy" else MODELS[role]
+    effort = expected_effort(role)
+    require(provider.get("reasoning_effort") == effort, "Reasoning effort")
+    expected_cli_model = f"{MODELS[role]}-{effort}" if CLIS[role] == "agy" else MODELS[role]
     require(provider.get("cli_model") == expected_cli_model, "Direct CLI model")
     require(agent.get("enabled") == (provider.get("availability") == "catalog_confirmed"), "Model readiness")
     require(bool(agent.get("disabled_reason")) if not agent.get("enabled") else True, "Disabled reason missing")
@@ -133,8 +179,26 @@ def validate_role(role: str, data: dict) -> list[str]:
         require(coordinator or "--print" in args and pair("--permission-prompts", "host"), "Claude print host prompts")
     else:
         require("--print" in args and "--sandbox" in args and pair("--effort", "{effort}"), "agy single turn, sandbox and effort")
+    # [invocation.orca]: Method A terminal TUI contract (plan 18.1, spec section 4).
+    orca = inv.get("orca")
+    if not isinstance(orca, dict):
+        errors.append("[invocation.orca] block missing")
+    else:
+        for key, value in ORCA_FIXED.items():
+            require(orca.get(key) == value, f"Orca {key} must be {value!r}")
+        require(orca.get("write_gate") == WRITE_GATE[role], "Orca write gate for role")
+        require(orca.get("permission_answerer") == PERMISSION_ANSWERER[role], "Permission answerer (D7)")
+        argv = orca.get("argv_template")
+        require(isinstance(argv, list) and all(isinstance(a, str) for a in argv), "Orca argv_template must be a string array")
+        if isinstance(argv, list):
+            require(argv == expected_orca_argv(role), "Orca argv differs from approved model/effort/native-flag template")
+            require(not any(RISK.search(a) or a in DANGEROUS_VALUE for a in argv), "Forbidden bypass in Orca argv")
+            require(argv and argv[0] == CLIS[role] and argv[-1] == "{prompt}", "Orca argv shape")
+        if role == "reviewer":
+            require(orca.get("report_capture") == "provider_session_record_hash_checked", "Reviewer capture protocol")
+    require("execute_worker_stage" not in repr(data), "Legacy execute_worker_stage capability must be absent")
     q = data["questions"]
-    require(q.get("answers_worker_questions") is coordinator and q.get("questions_file") == ".github/tasks/task-{task}-questions.md", "Question authority/path")
+    require(q.get("answers_worker_questions") is coordinator and q.get("questions_file") == QUESTIONS_FILE, "Question authority/path")
     if coordinator:
         require({"permission", "provider_or_model", "commit", "push", "merge", "deploy", "third_return"} <= set(q.get("escalates_to_user", [])), "Human escalation categories")
     else:
@@ -148,13 +212,17 @@ def validate_role(role: str, data: dict) -> list[str]:
         require(state.get("format") == "json" and state.get("write_method") == "json_dump" and state.get("validate_after_write") == "json.load" and state.get("atomic_replace") is True, "Atomic validated state writes")
     scope = data["scope"]
     require(set(scope.get("writable_paths", [])) == EXPECTED_WRITES[role], "Write permission matrix")
-    require(COMMON_DENIES <= set(scope.get("cannot", [])), "Common prohibitions")
+    cannot = set(scope.get("cannot", []))
+    approval_denial = "approve_gate_or_own_permissions" if coordinator else "approve_permissions"
+    require((COMMON_DENIES | {approval_denial}) <= cannot, "Common prohibitions")
+    if coordinator:
+        require(COORDINATOR_CAN <= set(scope.get("can", [])), "Coordinator dispatch and in-scope D7 capabilities")
     if not orchestrator:
-        require({"write_state", "sync_active_wave_status", "commit", "push", "merge_other_task"} <= set(scope.get("cannot", [])), "Integration/state prohibitions")
+        require({"write_state", "sync_active_wave_status", "commit", "push", "merge_other_task"} <= cannot, "Integration/state prohibitions")
     if role != "gate":
-        require("merge_own_task" in scope.get("cannot", []), "Same-Task merge authority")
+        require("merge_own_task" in cannot, "Same-Task merge authority")
     if role != "developer":
-        require("edit_application_code" in scope.get("cannot", []), "Application code boundary")
+        require("edit_application_code" in cannot, "Application code boundary")
     require(bool(scope.get("can")) and bool(data["tools"].get("allowed")), "Empty role/tool scope")
     route = data["routing_policy"]
     require(route.get("provider_change") == "ask_user" and route.get("max_returns_per_task") == 3, "Provider and return policy")
@@ -164,6 +232,59 @@ def validate_role(role: str, data: dict) -> list[str]:
         require(route.get("merge_own_task") == "ask_user" and route.get("merge_other_task") == "forbidden", "Gate merge approval")
     for skill in data["skills"].get("required", []):
         require((ROOT / ".agents" / "skills" / skill / "SKILL.md").is_file(), f"Missing skill: {skill}")
+    return errors
+
+
+def load_roles() -> dict[str, dict]:
+    return {role: tomllib.loads((ROOT / ".orca/agents" / (role + ".toml")).read_text(encoding="utf-8"))
+            for role in ORDER}
+
+
+def validate_tier_text(name: str, text: str) -> list[str]:
+    """Tier vocabulary is exact; CERTIFIED may appear only in a negated (unreachable-tier) sentence."""
+    errors = []
+    for tier in TIERS:
+        if not re.search(rf"\b{tier}\b", text):
+            errors.append(f"{name}: admission tier {tier} missing")
+    for number, line in enumerate(text.splitlines(), 1):
+        # Line numbers only: a matched line can contain tier names and must not be echoed.
+        if re.search(r"\bCERTIFIED\b", line) and not NEGATION.search(line):
+            errors.append(f"{name}: line {number} claims CERTIFIED without a negation")
+    return errors
+
+
+def validate_roadmap(text: str, roles: dict[str, dict]) -> list[str]:
+    """Roadmap section 2 must match the TOML models and efforts; section 3 and 5 vocabulary must hold."""
+    errors = []
+    lines = text.splitlines()
+    starts = [i for i, line in enumerate(lines) if line.startswith("## 2.")]
+    ends = [i for i, line in enumerate(lines) if line.startswith("## 3.")]
+    if not starts or not ends or ends[0] <= starts[0]:
+        return ["Roadmap section 2 not found"]
+    rows = {}
+    for line in lines[starts[0]:ends[0]]:
+        cells = [cell.strip() for cell in line.strip().strip("|").split("|")]
+        if len(cells) >= 3 and cells[0] in ROADMAP_ROLE:
+            rows[ROADMAP_ROLE[cells[0]]] = cells
+    for role in ORDER:
+        cells = rows.get(role)
+        if cells is None:
+            errors.append(f"Roadmap section 2 has no row for {role}")
+            continue
+        model, effort = cells[1].split("/")[-1].strip(), cells[2]
+        provider = roles[role]["provider"]
+        if model != MODELS[role] or provider.get("model") != model:
+            errors.append(f"Roadmap/TOML model disagreement: {role}")
+        if effort != expected_effort(role) or provider.get("reasoning_effort") != effort:
+            errors.append(f"Roadmap/TOML effort disagreement: {role}")
+        orca = roles[role]["invocation"].get("orca", {})
+        if orca.get("admission") != "supervised_functional" or orca.get("isolation") != "uncertified":
+            errors.append(f"Roadmap/TOML admission tier disagreement: {role}")
+    if "`.github/tasks/task-{task_dir}/`" not in text:
+        errors.append("Roadmap section 5 lacks the Task-directory layout")
+    if "Method A" not in text:
+        errors.append("Roadmap lacks Method A")
+    errors.extend(validate_tier_text("Roadmap", text))
     return errors
 
 
@@ -193,13 +314,27 @@ def validate_files() -> list[str]:
                 target = (document.parent / link.split("#", 1)[0]).resolve()
                 if not target.is_relative_to(ROOT) or not target.exists():
                     errors.append(f"{rel}: missing or out-of-root link {link}")
+    roles = load_roles()
+    errors.extend(validate_roadmap((ROOT / ".github/tasks/Roadmap.md").read_text(encoding="utf-8"), roles))
+    for rel in TIER_DOCS[1:]:
+        errors.extend(validate_tier_text(rel, (ROOT / rel).read_text(encoding="utf-8")))
     return errors
+
+
+def supervised_line(role: str, data: dict) -> str:
+    orca = data["invocation"]["orca"]
+    return (f"[SUPERVISED] {role}: tier={orca['admission'].upper()} model={MODELS[role]} "
+            f"effort={expected_effort(role)} write_gate={orca['write_gate']} "
+            f"permission_answerer={orca['permission_answerer']} isolation={orca['isolation']} "
+            f"write_check={orca['write_check']} admission=per-Task (not read or granted here)")
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--cli", action="store_true", help="Check installed help declarations")
     parser.add_argument("--ready", action="store_true", help="Require catalog and verified runtime; unverified exits 2")
+    parser.add_argument("--supervised", action="store_true",
+                        help="Report the SUPERVISED_FUNCTIONAL contract per role (report only; grants nothing)")
     opts = parser.parse_args()
     errors = []
     directory = ROOT / ".orca/agents"
@@ -216,11 +351,16 @@ def main() -> int:
         data = tomllib.loads(path.read_text(encoding="utf-8"))
         findings = validate_role(role, data)
         if opts.cli:
-            argv = data["invocation"].get("candidate_command", data["invocation"].get("candidate_launch", []))
+            argv = [*data["invocation"].get("candidate_command", data["invocation"].get("candidate_launch", [])),
+                    *data["invocation"].get("orca", {}).get("argv_template", [])]
             available = {flag for entry in inventories[CLIS[role]]["commands"].values() for flag in entry["flags"]}
             findings.extend(f"Flag absent in installed help: {arg}" for arg in argv if arg.startswith("--") and arg not in available)
         errors.extend(f"{role}: {finding}" for finding in findings)
-        print(f"[{'FAIL' if findings else 'OK'}] {role}.toml")
+        if opts.supervised:
+            if not findings:
+                print(supervised_line(role, data))
+        else:
+            print(f"[{'FAIL' if findings else 'OK'}] {role}.toml")
         if opts.ready and data["invocation"].get("launch_enabled") is not True:
             blocked.append(role)
             print(f"[BLOCKED] {role}: {data['invocation'].get('blocked_reason', 'unverified policy')}")
@@ -231,8 +371,15 @@ def main() -> int:
     errors.extend(validate_files())
     for error in errors:
         print(f"[FAIL] {error}")
+    if opts.supervised:
+        status = "inconsistent" if errors else "consistent"
+        print(f"[REPORT] SUPERVISED_FUNCTIONAL contract {status}. No admission is granted or read here. "
+              "Isolation is UNCERTIFIED for every role.")
+        return 1 if errors else 0
     if not errors:
-        print("[OK] TOML/YAML, sequence, declared scope, state template and local links (not sandbox certification)")
+        print("[OK] TOML/YAML, sequence, declared scope, Orca invocation, Roadmap consistency and local links (not sandbox certification)")
+    if opts.ready and blocked and not errors:
+        print("[BLOCKED] --ready: fail-closed until a verified runtime adapter exists (exit 2)")
     return 1 if errors else 2 if blocked else 0
 
 
