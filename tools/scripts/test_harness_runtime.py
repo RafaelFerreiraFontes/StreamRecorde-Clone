@@ -1284,7 +1284,8 @@ class ArchiveAtomicity(Fixture):
         out = io.StringIO()
         identity = lambda p: {"branch": "fixture", "head": "0" * 40, "_common": Path(p)}  # no Git call
         with patch.object(state.guard, "worktree_identity", side_effect=identity), \
-                patch.object(sys, "argv", argv), redirect_stdout(out):
+                patch.object(state, "verify_base_ref"), \
+                patch.object(sys, "argv", argv), redirect_stdout(out):  # R3 has its own Git tests
             code = state.main()
         payload = json.loads(out.getvalue())
         self.assertEqual((code, payload["status"]), (2, "REFUSED"))
@@ -1480,7 +1481,8 @@ class AbsolutePathPolicy(Fixture):
         out = io.StringIO()
         identity = lambda p: {"branch": "fixture", "head": "0" * 40, "_common": Path(p)}  # no Git call
         with patch.object(state.guard, "worktree_identity", side_effect=identity), \
-                patch.object(sys, "argv", argv), redirect_stdout(out):
+                patch.object(state, "verify_base_ref"), \
+                patch.object(sys, "argv", argv), redirect_stdout(out):  # R3 has its own Git tests
             code = state.main()
         payload = json.loads(out.getvalue())
         self.assertEqual((code, payload["status"]), (2, "REFUSED"))
@@ -1608,6 +1610,177 @@ class StructuralRule(Fixture):
             state.save(self.root, self.with_value("/tmp"))
         self.assertEqual(self.state_path.read_bytes(), before)
         self.assertEqual(list(self.root.joinpath(".github/tasks").glob(".state-*")), [])
+
+
+# ---- HARNESS-HOTFIX-001: base-branch validation (R1 to R4) ---------------------------------------
+# Hermetic: disposable temporary Git repositories, no network, no live state. Git runs with the
+# global and system configuration disabled, so a developer's local settings cannot change a result.
+
+ACCEPTED_BRANCHES = ["master", "chore/orca-multiagent-workflow", "feature/wave-06-redis-bullmq",
+                     "test/orca-smoke-003-operational-acceptance"]
+REJECTED_BRANCHES = [
+    "", "..", "a/../b", "./a", "a//b", "/a", "a/", "/etc/passwd", "C:/x", "C:\\x", "\\\\host\\share",
+    "-x", "--upload-pack=x", "@", "@{-1}", "a@{0}", "a b", "a~1", "a^", "a:b", "a?", "a*", "a[",
+    "a\\b", "a\x01b", "a.lock", "a/b.lock", ".hidden", "a/.b", "a.", "nul", "con/x", "HEAD",
+    "refs/heads/master", "heads/x", "remotes/origin/x", "tags/x", "a" * 40, "a" * 121,
+]
+# Refused by the shape and structure steps, so Git is never started for them.
+NEVER_TO_GIT = ["-x", "--upload-pack=x", "@{-1}", "a//b", "/etc/passwd", "a/../b"]
+
+
+class BranchNameRules(unittest.TestCase):
+    def test_accepted_names(self):
+        for name in ACCEPTED_BRANCHES:
+            with self.subTest(name=name):
+                self.assertTrue(state.valid_branch_name(name))
+
+    def test_rejected_names(self):
+        for name in REJECTED_BRANCHES:
+            with self.subTest(name=name):
+                self.assertFalse(state.valid_branch_name(name))
+
+    def test_non_string_values_are_refused(self):
+        for value in (None, 5, ["master"], b"master"):
+            with self.subTest(value=repr(value)):
+                self.assertFalse(state.valid_branch_name(value))
+
+    def test_length_boundary_is_120_characters(self):
+        self.assertTrue(state.valid_branch_name("a" * 120))
+        self.assertFalse(state.valid_branch_name("a" * 121))
+
+    def test_git_is_not_started_for_option_or_expansion_forms(self):
+        for name in NEVER_TO_GIT:
+            with self.subTest(name=name), patch.object(state.subprocess, "run") as run:
+                self.assertFalse(state.valid_branch_name(name))
+                run.assert_not_called()
+
+    def test_git_that_cannot_run_refuses_the_name(self):
+        for error in (OSError("git unavailable"), subprocess.TimeoutExpired("git", 15)):
+            with self.subTest(error=type(error).__name__), \
+                    patch.object(state.subprocess, "run", side_effect=error):
+                self.assertFalse(state.valid_branch_name("master"))
+
+    def test_safe_part_is_unchanged_and_still_a_segment_validator(self):
+        self.assertEqual(guard.SAFE_PART.pattern, "[A-Za-z0-9_.-]+")
+        self.assertIsNone(guard.SAFE_PART.fullmatch("chore/orca-multiagent-workflow"))
+        self.assertIsNotNone(guard.SAFE_PART.fullmatch("master"))
+
+
+class BaseBranchFixture(Fixture):
+    """Disposable repository: one commit, a slash-named local branch, the Task state template."""
+    BRANCH = "chore/orca-multiagent-workflow"
+
+    def setUp(self):
+        super().setUp()
+        self.env = {**os.environ, "GIT_CONFIG_GLOBAL": os.devnull, "GIT_CONFIG_NOSYSTEM": "1",
+                    "GIT_AUTHOR_NAME": "fixture", "GIT_AUTHOR_EMAIL": "fixture@example.invalid",
+                    "GIT_COMMITTER_NAME": "fixture", "GIT_COMMITTER_EMAIL": "fixture@example.invalid"}
+        self.git("init", "-q")
+        self.put(".github/tasks/state.template.json", json.dumps(TEMPLATE))
+        self.git("add", "-A")
+        self.git("commit", "-q", "-m", "fixture")
+        self.default = self.git("symbolic-ref", "--short", "HEAD").strip()
+        self.git("branch", self.BRANCH)
+        self.head = self.git("rev-parse", "HEAD").strip()
+        self.tasks = self.root / ".github/tasks"
+        self.state_path = self.tasks / "state.json"
+
+    def git(self, *args):
+        process = subprocess.run(["git", "-C", str(self.root), *args], env=self.env,
+                                 stdin=subprocess.DEVNULL, capture_output=True, text=True,
+                                 timeout=60, check=True)
+        return process.stdout
+
+    def write_done_state(self):
+        """A finished legacy state for TEST-1, written raw in the save format."""
+        data = state.init_state(self.root, deepcopy(TEMPLATE), "TEST-1", "master", "a" * 40,
+                                "orca_terminal_tui", None)
+        data["status"] = "done"
+        self.state_path.write_text(json.dumps(data, sort_keys=True, indent=2) + "\n", encoding="utf-8")
+        return self.state_path.read_bytes()
+
+    def cli_init(self, base_branch, base_sha, archive_name="FIX-BASE", task="TEST-2"):
+        argv = ["harness_state.py", "init", "--control", str(self.root), "--role", "orchestrator",
+                "--task", task, f"--base-branch={base_branch}", "--base-sha", base_sha,
+                "--archive-name", archive_name]
+        out = io.StringIO()
+        with patch.object(sys, "argv", argv), redirect_stdout(out):
+            code = state.main()
+        return code, json.loads(out.getvalue())
+
+
+class BaseRefCorrespondence(BaseBranchFixture):
+    def test_matching_sha_passes(self):
+        state.verify_base_ref(self.root, self.BRANCH, self.head)
+
+    def test_valid_but_different_sha_is_a_mismatch(self):
+        with self.assertRaisesRegex(state.Refused, "INIT_BASE_MISMATCH"):
+            state.verify_base_ref(self.root, self.BRANCH, "b" * 40)
+
+    def test_tag_with_the_branch_name_does_not_satisfy_the_check(self):
+        self.git("tag", "chore/tag-only")
+        with self.assertRaisesRegex(state.Refused, "INIT_BASE_MISSING"):
+            state.verify_base_ref(self.root, "chore/tag-only", self.head)
+
+    def test_missing_branch_is_refused(self):
+        with self.assertRaisesRegex(state.Refused, "INIT_BASE_MISSING"):
+            state.verify_base_ref(self.root, "chore/missing", self.head)
+
+    def test_git_that_cannot_answer_fails_closed(self):
+        real = state.run_git
+
+        def only_lookup_fails(args):  # the name check still runs; only the branch lookup cannot answer
+            return None if "rev-parse" in args else real(args)
+
+        with patch.object(state, "run_git", side_effect=only_lookup_fails), \
+                self.assertRaisesRegex(state.Refused, "INIT_BASE_MISSING"):
+            state.verify_base_ref(self.root, self.BRANCH, self.head)
+
+    def test_at_minus_one_is_refused_even_with_a_previous_checkout(self):
+        self.git("branch", "previous")
+        self.git("checkout", "-q", "previous")
+        self.git("checkout", "-q", self.default)
+        # The fixture really expands @{-1}, so the refusal below is not vacuous.
+        self.assertEqual(self.git("rev-parse", "--abbrev-ref", "@{-1}").strip(), "previous")
+        self.assertFalse(state.valid_branch_name("@{-1}"))
+        with self.assertRaisesRegex(state.Refused, "INIT_INPUT_INVALID"):
+            state.verify_base_ref(self.root, "@{-1}", self.head)
+
+    def test_malformed_sha_is_refused_before_any_branch_lookup(self):
+        with patch.object(state, "run_git", wraps=state.run_git) as git_call, \
+                self.assertRaisesRegex(state.Refused, "INIT_INPUT_INVALID"):
+            state.verify_base_ref(self.root, self.BRANCH, "A" * 40)
+        # The name check may run Git (check-ref-format); the branch lookup must not.
+        self.assertFalse(any("rev-parse" in call.args[0] for call in git_call.call_args_list))
+
+
+class BaseBranchCli(BaseBranchFixture):
+    def test_refused_init_writes_nothing_and_leaves_no_lock_or_temporary_file(self):
+        before = self.write_done_state()
+        cases = [(self.BRANCH, "b" * 40, "INIT_BASE_MISMATCH"),
+                 ("chore/missing", self.head, "INIT_BASE_MISSING"),
+                 ("--upload-pack=x", self.head, "INIT_INPUT_INVALID"),
+                 ("a//b", self.head, "INIT_INPUT_INVALID")]
+        for branch, sha, expected in cases:
+            with self.subTest(branch=branch, expected=expected):
+                code, payload = self.cli_init(branch, sha)
+                self.assertEqual((code, payload["status"]), (2, "REFUSED"))
+                self.assertTrue(payload["reason"].startswith(expected), payload["reason"])
+                self.assertEqual(self.state_path.read_bytes(), before)
+                self.assertFalse((self.tasks / "task-test-1").exists())
+                self.assertFalse((self.tasks / ".harness-state.lock").exists())
+                self.assertEqual([p for p in self.tasks.iterdir() if p.name.startswith(".")], [])
+
+    def test_successful_init_archives_previous_state_and_records_the_real_branch(self):
+        before = self.write_done_state()
+        code, payload = self.cli_init(self.BRANCH, self.head)
+        self.assertEqual((code, payload["status"]), (0, "PASS"))
+        archive = self.tasks / "task-test-1" / "state.FIX-BASE.json"
+        self.assertEqual(archive.read_bytes(), before)
+        fresh = state.load(self.root)
+        self.assertEqual((fresh["task"], fresh["base_branch"], fresh["base_sha"]),
+                         ("TEST-2", self.BRANCH, self.head))
+        self.assertFalse((self.tasks / ".harness-state.lock").exists())
 
 
 if __name__ == "__main__":

@@ -11,6 +11,11 @@ Returns: fixing verdicts (reviewer reject, QA fail, Gate fixing) each consume on
 counted once per verdict id. Gate replan and infrastructure failures consume none.
 The third return forces `coordinator-review`; dispatch stays blocked until a human
 continuation is recorded.
+Base branch (HARNESS-HOTFIX-001): `init --base-branch` accepts a legitimate local Git branch
+name (valid_branch_name: shape, path structure, ambiguity, then `git check-ref-format
+refs/heads/<name>`). verify_base_ref requires refs/heads/<name> in the control repository to
+resolve to --base-sha before the state lock is taken. Refusals: INIT_INPUT_INVALID,
+INIT_BASE_MISSING, INIT_BASE_MISMATCH; nothing is written.
 """
 from __future__ import annotations
 
@@ -23,6 +28,7 @@ import os
 from pathlib import Path
 import re
 import string
+import subprocess
 import sys
 import tempfile
 
@@ -37,7 +43,10 @@ LOCK_REL = ".github/tasks/.harness-state.lock"
 DISPATCH_ID = re.compile(r"[A-Za-z0-9][A-Za-z0-9_.-]{0,79}")
 WORKTREE_ID = re.compile(r"[A-Za-z0-9][A-Za-z0-9_.-]{0,39}")
 BRANCH = re.compile(r"[A-Za-z0-9][A-Za-z0-9._/-]{0,119}")
-STATES = ("planned", "implement", "fixing", "review", "qa", "gate",
+BRANCH_FORBIDDEN_FIRST = frozenset({"refs", "heads", "remotes", "tags"})
+FULL_SHA = re.compile(r"[0-9a-f]{40}")
+GIT_TIMEOUT = 15
+STATES =("planned", "implement", "fixing", "review", "qa", "gate",
           "user-approve", "coordinator-review", "done")
 STAGE_ROLE = {"implement": "developer", "fixing": "developer", "review": "reviewer",
               "qa": "qa", "gate": "gate"}
@@ -263,6 +272,64 @@ def write_archive(path: Path, text: str) -> None:
             os.unlink(name)
 
 
+def run_git(args: list[str]) -> subprocess.CompletedProcess | None:
+    """Run Git without a shell, with no input and a timeout. None when Git cannot run (fail closed)."""
+    try:
+        return subprocess.run(["git", *args], stdin=subprocess.DEVNULL, capture_output=True,
+                              shell=False, timeout=GIT_TIMEOUT, check=False)
+    except (OSError, subprocess.TimeoutExpired):
+        return None
+
+
+def valid_branch_name(name: object) -> bool:
+    """R1 (HARNESS-HOTFIX-001): True only for a legitimate Git local branch name.
+
+    Stops at the first refusal, in this order:
+    1. A str of 1 to 120 characters.
+    2. Shape: the BRANCH expression, fullmatched. No leading "-", "/", "~", "@", drive letter or
+       absolute path; only [A-Za-z0-9._/-] characters.
+    3. Structure on the "/" segments: no empty segment (no "//", no leading or trailing "/"), no
+       "." or ".." segment, no segment starting or ending with ".", no ".lock" suffix, no ".." anywhere,
+       no Windows device name segment (guard.RESERVED).
+    4. Ambiguity: not "HEAD", first segment not refs, heads, remotes or tags, not 40 lowercase hex.
+    5. `git check-ref-format refs/heads/<name>` exits 0. The "--branch" form is never used because
+       it expands "@{-N}". Git runs only after steps 1 to 4 passed; if Git cannot run, the name
+       is refused.
+    """
+    if not isinstance(name, str) or not 1 <= len(name) <= 120:
+        return False
+    if not BRANCH.fullmatch(name) or ".." in name:
+        return False
+    segments = name.split("/")
+    for segment in segments:
+        if (not segment or segment in {".", ".."} or segment.startswith(".")
+                or segment.endswith((".", ".lock")) or guard.RESERVED.fullmatch(segment)):
+            return False
+    if name == "HEAD" or segments[0] in BRANCH_FORBIDDEN_FIRST or FULL_SHA.fullmatch(name):
+        return False
+    result = run_git(["check-ref-format", "refs/heads/" + name])
+    return result is not None and result.returncode == 0
+
+
+def verify_base_ref(control: Path, base_branch: str, base_sha: str) -> None:
+    """R3 (HARNESS-HOTFIX-001): refs/heads/<base_branch> in the control repository must resolve to base_sha.
+
+    Only the local branch counts: the full ref is named explicitly, so a tag or another ref with the
+    same name never satisfies the check. Refusals: INIT_INPUT_INVALID (name or SHA shape),
+    INIT_BASE_MISSING (no such branch, or Git cannot answer: fail closed), INIT_BASE_MISMATCH (a
+    different commit). Messages never echo a path. The CLI calls this before the state lock is taken,
+    so a refusal writes nothing and leaves no lock behind.
+    """
+    if not valid_branch_name(base_branch) or not FULL_SHA.fullmatch(base_sha):
+        raise Refused("INIT_INPUT_INVALID: base branch or base commit")
+    result = run_git(["-C", str(control), "rev-parse", "--verify", "--quiet",
+                      "refs/heads/" + base_branch + "^{commit}"])
+    if result is None or result.returncode != 0:
+        raise Refused("INIT_BASE_MISSING: local branch not found or not verifiable")
+    if result.stdout.decode("utf-8", "replace").strip() != base_sha:
+        raise Refused("INIT_BASE_MISMATCH: local branch does not point at base_sha")
+
+
 def init_state(control: Path, template: dict, task: str, base_branch: str, base_sha: str,
                launch_method: str, archive_name: str | None, worktree_id: str = "task",
                worktree_branch: str | None = None,
@@ -273,10 +340,14 @@ def init_state(control: Path, template: dict, task: str, base_branch: str, base_
     legacy state and for the new state, is decided BEFORE anything is written. The archive is then
     written atomically. When `write_state` is given it persists the new state; if that write fails,
     the new archive is removed again, and the old state is never replaced by a failed call.
+
+    `base_branch` is checked by valid_branch_name (R1). The branch-to-SHA correspondence is not
+    checked here: the CLI runs verify_base_ref (R3) before taking the lock, so this function stays
+    free of that Git call and keeps working with synthetic SHAs in tests.
     """
     guard.task_id(task)
-    if not re.fullmatch(r"[0-9a-f]{40}", base_sha) or not guard.SAFE_PART.fullmatch(base_branch):
-        raise Refused("INIT_INPUT_INVALID")
+    if not re.fullmatch(r"[0-9a-f]{40}", base_sha) or not valid_branch_name(base_branch):
+        raise Refused("INIT_INPUT_INVALID: base branch or base commit")
     if not WORKTREE_ID.fullmatch(worktree_id):
         raise Refused("INIT_INPUT_INVALID: worktree identifier")
     if worktree_branch is not None and (not BRANCH.fullmatch(worktree_branch) or ".." in worktree_branch):
@@ -451,6 +522,8 @@ def main() -> int:
         if args.action == "init":
             require_orchestrator(args.role)
             template = json.loads(guard.resolve(args.control, TEMPLATE_REL).read_text(encoding="utf-8"))
+            # R1 and R3 run before the lock: a refused init takes no lock and writes nothing.
+            verify_base_ref(args.control, args.base_branch, args.base_sha)
             with state_lock(args.control):
                 # The state write runs inside init_state so a failed write also removes its archive.
                 init_state(args.control, template, args.task, args.base_branch,
