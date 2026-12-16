@@ -1,4 +1,4 @@
-# CLI map: agy 1.5.30
+# CLI map: agy 1.5.31
 
 Consult the current help and approved TOML before every launch.
 Risk flags are prohibited. Other listed flags are not automatically approved.

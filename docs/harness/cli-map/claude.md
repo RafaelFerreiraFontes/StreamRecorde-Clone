@@ -1,4 +1,4 @@
-# CLI map: claude 2.1.346
+# CLI map: claude 2.1.348
 
 Consult the current help and approved TOML before every launch.
 Risk flags are prohibited. Other listed flags are not automatically approved.
