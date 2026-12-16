@@ -1,0 +1,113 @@
+# SMOKE-003 QA Checks Evidence Log
+# Role: QA | Dispatch: sm3-qa1 | Branch: test/orca-smoke-003-operational-acceptance
+# Base SHA: 3fcad9470c8e71b668a425b3c067b1437124e82e
+# Environment: PYTHONUTF8=1, PYTHONDONTWRITEBYTECODE=1, py -3.12 -B, Task worktree root
+
+=== CHECK 1: git status / branch / HEAD / diff --check ===
+Command: git status --short --untracked-files=all; git branch --show-current; git rev-parse HEAD; git diff --check
+Exit: 0
+Output:
+?? .github/tasks/task-smoke-003/context/1090c71f9fe785995518e214460b8c9f98956dab3edc111de5e8fd303e65780c/handoff.md
+?? .github/tasks/task-smoke-003/context/1090c71f9fe785995518e214460b8c9f98956dab3edc111de5e8fd303e65780c/manifest.json
+?? .github/tasks/task-smoke-003/context/1090c71f9fe785995518e214460b8c9f98956dab3edc111de5e8fd303e65780c/plan.md
+?? .github/tasks/task-smoke-003/context/1090c71f9fe785995518e214460b8c9f98956dab3edc111de5e8fd303e65780c/spec.md
+?? .github/tasks/task-smoke-003/context/116c328a2cfd59e8950d8b4a26f07af6d0f5b8ec33b06259751ad15022a72818/handoff.md
+?? .github/tasks/task-smoke-003/context/116c328a2cfd59e8950d8b4a26f07af6d0f5b8ec33b06259751ad15022a72818/manifest.json
+?? .github/tasks/task-smoke-003/context/116c328a2cfd59e8950d8b4a26f07af6d0f5b8ec33b06259751ad15022a72818/plan.md
+?? .github/tasks/task-smoke-003/context/116c328a2cfd59e8950d8b4a26f07af6d0f5b8ec33b06259751ad15022a72818/spec.md
+?? .github/tasks/task-smoke-003/context/9ff77a3aa436a7f2dea9318120d2ec924e9e86c46a8b8e3b42cb9138c2fe2fcd/handoff.md
+?? .github/tasks/task-smoke-003/context/9ff77a3aa436a7f2dea9318120d2ec924e9e86c46a8b8e3b42cb9138c2fe2fcd/manifest.json
+?? .github/tasks/task-smoke-003/context/9ff77a3aa436a7f2dea9318120d2ec924e9e86c46a8b8e3b42cb9138c2fe2fcd/plan.md
+?? .github/tasks/task-smoke-003/context/9ff77a3aa436a7f2dea9318120d2ec924e9e86c46a8b8e3b42cb9138c2fe2fcd/spec.md
+?? .github/tasks/task-smoke-003/context/e83c9c796c295c1a86470c3cd099b6ea5dace65e7d126f5ce53190333b73b975/handoff.md
+?? .github/tasks/task-smoke-003/context/e83c9c796c295c1a86470c3cd099b6ea5dace65e7d126f5ce53190333b73b975/manifest.json
+?? .github/tasks/task-smoke-003/context/e83c9c796c295c1a86470c3cd099b6ea5dace65e7d126f5ce53190333b73b975/plan.md
+?? .github/tasks/task-smoke-003/context/e83c9c796c295c1a86470c3cd099b6ea5dace65e7d126f5ce53190333b73b975/spec.md
+?? .github/tasks/task-smoke-003/context/f1a8bef35247c7172fcd45b2c28f3fbc7d2cad67edbeb063d6401641072d8be1/handoff.md
+?? .github/tasks/task-smoke-003/context/f1a8bef35247c7172fcd45b2c28f3fbc7d2cad67edbeb063d6401641072d8be1/manifest.json
+?? .github/tasks/task-smoke-003/context/f1a8bef35247c7172fcd45b2c28f3fbc7d2cad67edbeb063d6401641072d8be1/plan.md
+?? .github/tasks/task-smoke-003/context/f1a8bef35247c7172fcd45b2c28f3fbc7d2cad67edbeb063d6401641072d8be1/spec.md
+?? .github/tasks/task-smoke-003/context/f360ca0da5c79622d70efef46fea5b99fc51842e0e48c038acbbe2673ad530e4/handoff.md
+?? .github/tasks/task-smoke-003/context/f360ca0da5c79622d70efef46fea5b99fc51842e0e48c038acbbe2673ad530e4/manifest.json
+?? .github/tasks/task-smoke-003/context/f360ca0da5c79622d70efef46fea5b99fc51842e0e48c038acbbe2673ad530e4/plan.md
+?? .github/tasks/task-smoke-003/context/f360ca0da5c79622d70efef46fea5b99fc51842e0e48c038acbbe2673ad530e4/spec.md
+?? .github/tasks/task-smoke-003/task-SMOKE-003-dev-report.md
+?? .github/tasks/task-smoke-003/task-SMOKE-003-review.md
+?? experiments/smoke-003/README.md
+?? experiments/smoke-003/normalizer.py
+?? experiments/smoke-003/test_normalizer.py
+test/orca-smoke-003-operational-acceptance
+3fcad9470c8e71b668a425b3c067b1437124e82e
+
+=== CHECK 2: Module unit tests ===
+Command: py -3.12 -B -m unittest discover -s experiments/smoke-003 -p test_normalizer.py -v
+Exit: 0
+Summary: Ran 48 tests in 0.002s — OK (0 skipped)
+
+=== CHECK 3: Harness runtime test suite ===
+Command: py -3.12 -B -m unittest discover -s tools/scripts -p test_harness_runtime.py
+Exit: 0
+Summary: Ran 166 tests in 15.101s — OK (skipped=2)
+
+=== CHECK 4: Harness hardening test suite ===
+Command: py -3.12 -B -m unittest discover -s tools/scripts -p test_harness_hardening.py
+Exit: 0
+Summary: Ran 28 tests in 0.917s — OK (skipped=1)
+
+=== CHECK 5: validate_agents.py --cli ===
+Command: py -3.12 -B tools/scripts/validate_agents.py --cli
+Exit: 0
+Output:
+[OK] claude 2.1.348 help
+[OK] codex 0.177.4 help
+[OK] agy 1.5.31 help
+[OK] coordinator.toml
+[OK] orchestrator.toml
+[OK] developer.toml
+[OK] reviewer.toml
+[OK] qa.toml
+[OK] gate.toml
+[OK] TOML/YAML, sequence, declared scope, Orca invocation, Roadmap consistency and local links (not sandbox certification)
+
+=== CHECK 6: validate_agents.py --cli --ready ===
+Command: py -3.12 -B tools/scripts/validate_agents.py --cli --ready
+Outcome: BLOCKED (fail-closed as expected; script printed "(exit 2)", PowerShell wrapper reported exit 1)
+Output:
+[OK] claude 2.1.348 help
+[OK] codex 0.177.4 help
+[OK] agy 1.5.31 help
+[OK] coordinator.toml
+[BLOCKED] coordinator: SANDBOX_UNVERIFIED: see docs/harness/hardening.md
+[OK] orchestrator.toml
+[BLOCKED] orchestrator: SANDBOX_UNVERIFIED: see docs/harness/hardening.md
+[OK] developer.toml
+[BLOCKED] developer: SANDBOX_UNVERIFIED: see docs/harness/hardening.md
+[OK] reviewer.toml
+[BLOCKED] reviewer: SANDBOX_UNVERIFIED: see docs/harness/hardening.md
+[OK] qa.toml
+[BLOCKED] qa: SANDBOX_UNVERIFIED: see docs/harness/hardening.md
+[OK] gate.toml
+[BLOCKED] gate: SANDBOX_UNVERIFIED: see docs/harness/hardening.md
+[OK] TOML/YAML, sequence, declared scope, Orca invocation, Roadmap consistency and local links (not sandbox certification)
+[BLOCKED] --ready: fail-closed until a verified runtime adapter exists (exit 2)
+
+=== CHECK 7: harness_guard.py scan (changed files before QA report) ===
+Command: py -3.12 -B tools/scripts/harness_guard.py scan --root . --path experiments/smoke-003/normalizer.py --path experiments/smoke-003/test_normalizer.py --path experiments/smoke-003/README.md --path .github/tasks/task-smoke-003/task-SMOKE-003-dev-report.md --path .github/tasks/task-smoke-003/task-SMOKE-003-review.md
+Exit: 0
+Output: {"status": "PASS", "findings": {}}
+
+=== CHECK 8: Independent QA probe (<TEMP>/sm3_qa1_probe.py) ===
+Command: py -3.12 -B <TEMP>/sm3_qa1_probe.py (created in <TEMP>, removed in finally block)
+Exit: 0
+Output:
+PROBE_OK: 24/24 checks passed
+  [PASS] R8_stdlib_only (imported=['__future__', 'collections', 'copy', 'typing'])
+  [PASS] R1_R2_R3_R10_basic (out=[{'id': 'u1', 'platform': 'twitch'}, {'id': 'u2', 'platform': 'youtube'}, {'id': 'u3', 'platform': 'kick'}])
+  [PASS] R7_immutability_basic
+  [PASS] R4_R5_R11_R12_dedup_order_extras (out=[{'id': 'x2', 'platform': 'kick', 'meta': {'k': [1, 2]}, 'flag': True}, {'id': 'x1', 'platform': 'twitch', 'note': 'first-twitch'}, {'id': 'x1', 'platform': 'youtube', 'note': 'same-id-other-platform'}])
+  [PASS] R11_key_order
+  [PASS] R7_immutability_dedup_and_no_alias
+  [PASS] F1_uncopyable_later_duplicate (out=[{'id': 'dup1', 'platform': 'youtube', 'title': 'keep-me', 'tags': ['a']}])
+  [PASS] Limitation_retained_uncopyable (TypeError)
+  [PASS] R6_case_0..R6_case_15 (16 documented invalid-input cases verified for NormalizationError, ValueError subclass, index, exact message, and input immutability)
+PROBE_CLEANUP_OK
