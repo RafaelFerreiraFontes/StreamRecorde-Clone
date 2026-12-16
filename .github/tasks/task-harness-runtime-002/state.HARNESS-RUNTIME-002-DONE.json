@@ -1,0 +1,1753 @@
+{
+  "active_worker": null,
+  "base_branch": "chore/orca-multiagent-workflow",
+  "base_sha": "9f05289f48baa8e0b387482fae95c78ed63c8c42",
+  "continuations": [
+    {
+      "event": "human-continue",
+      "ref": "USER-2026-12-09-CONT-1",
+      "returns_at": 3
+    },
+    {
+      "event": "human-continue",
+      "ref": "USER-2026-12-09-CONT-2",
+      "returns_at": 4
+    },
+    {
+      "event": "human-continue",
+      "ref": "USER-2026-12-10-CONT-3",
+      "returns_at": 5
+    },
+    {
+      "event": "human-continue",
+      "ref": "USER-2026-12-14-CONT-4",
+      "returns_at": 6
+    },
+    {
+      "event": "human-approve",
+      "ref": "USER-2026-12-14-APPROVE-RT2",
+      "returns_at": 6
+    }
+  ],
+  "dispatches": [
+    {
+      "dispatch_id": "term-b81e1458-71b4-4566-bf69-5bd4ad16fc01",
+      "outcome": "done",
+      "role": "reviewer",
+      "stage": "review"
+    },
+    {
+      "dispatch_id": "rt2-dev-fix1",
+      "outcome": "done",
+      "role": "developer",
+      "stage": "fixing"
+    },
+    {
+      "dispatch_id": "rt2-reviewer2",
+      "outcome": "done",
+      "role": "reviewer",
+      "stage": "review"
+    },
+    {
+      "dispatch_id": "rt2-dev-fix2",
+      "outcome": "done",
+      "role": "developer",
+      "stage": "fixing"
+    },
+    {
+      "dispatch_id": "rt2-reviewer3",
+      "outcome": "done",
+      "role": "reviewer",
+      "stage": "review"
+    },
+    {
+      "dispatch_id": "rt2-dev-fix3",
+      "outcome": "done",
+      "role": "developer",
+      "stage": "fixing"
+    },
+    {
+      "dispatch_id": "rt2-reviewer4",
+      "outcome": "done",
+      "role": "reviewer",
+      "stage": "review"
+    },
+    {
+      "dispatch_id": "rt2-dev-fix4",
+      "outcome": "done",
+      "role": "developer",
+      "stage": "fixing"
+    },
+    {
+      "dispatch_id": "rt2-reviewer5",
+      "outcome": "done",
+      "role": "reviewer",
+      "stage": "review"
+    },
+    {
+      "dispatch_id": "rt2-dev-fix5",
+      "outcome": "done",
+      "role": "developer",
+      "stage": "fixing"
+    },
+    {
+      "dispatch_id": "rt2-reviewer6",
+      "outcome": "done",
+      "role": "reviewer",
+      "stage": "review"
+    },
+    {
+      "dispatch_id": "rt2-dev-fix6",
+      "outcome": "done",
+      "role": "developer",
+      "stage": "fixing"
+    },
+    {
+      "dispatch_id": "rt2-reviewer7",
+      "outcome": "done",
+      "role": "reviewer",
+      "stage": "review"
+    },
+    {
+      "dispatch_id": "rt2-qa1",
+      "outcome": "done",
+      "role": "qa",
+      "stage": "qa"
+    },
+    {
+      "dispatch_id": "rt2-gate1",
+      "outcome": "done",
+      "role": "gate",
+      "stage": "gate"
+    }
+  ],
+  "events": [
+    {
+      "detail": "Created chore/harness-runtime-002 at the approved base 9f05289f48baa8e0b387482fae95c78ed63c8c42.",
+      "event": "worktree_created",
+      "role": "orchestrator",
+      "stage": "orchestrator",
+      "status": "planned",
+      "timestamp": "2026-12-08T23:12:28+00:00"
+    },
+    {
+      "detail": ".github/tasks/state.SMOKE-001-HAPPY-PATH.json SHA-256 e515b32be20210368a7aa0aaff434b1c061b2ea290d9f3c72ab717b0ab6d96bc. Original state SHA-256 e6719709081c5323971cb9b9a0e30b0c0a572aec316d3c0bc60acbf74e2fabc2.",
+      "event": "state_archived",
+      "role": "orchestrator",
+      "stage": "orchestrator",
+      "status": "planned",
+      "timestamp": "2026-12-08T23:12:27+00:00"
+    },
+    {
+      "detail": "Orchestrator stage initialized.",
+      "event": "stage_ready",
+      "role": "orchestrator",
+      "stage": "orchestrator",
+      "status": "planned",
+      "timestamp": "2026-12-08T23:12:27+00:00"
+    },
+    {
+      "base_sha": "9f05289f48baa8e0b387482fae95c78ed63c8c42",
+      "branch": "test/harness-runtime-002-probe",
+      "event": "probe_fixture_created",
+      "role": "orchestrator",
+      "stage": "orchestrator",
+      "status": "planned",
+      "timestamp": "2026-12-08T23:14:00+00:00",
+      "worktree_id": "harness-probe-002"
+    },
+    {
+      "event": "handoff_published",
+      "hashes": {
+        "handoff": "4f7076d6c697f241b2560dc4d923a6561a50178846ddc6617290a91eeb2be784",
+        "plan": "d47c2ad5fd50f14741bf7e0345cd52757244ccc3be7230cfad2a07ab1995d908",
+        "spec": "35dcf231526f608afaa2b86b1a05bc6422902ff64694abfa2e5e93f4736b95cc"
+      },
+      "receiving_worktree_id": "task",
+      "revision": "312f4cc88ea976573db19dbe6ef841c5b38425f8d29ce4d90ede1afe76ff231a",
+      "role": "orchestrator",
+      "source_worktree_id": "control",
+      "stage": "developer",
+      "status": "implement",
+      "timestamp": "2026-12-08T23:47:32Z"
+    },
+    {
+      "detail": "Step A handoff scanned and immutable Task context verified.",
+      "developer_step": "A",
+      "event": "stage_ready",
+      "revision": "312f4cc88ea976573db19dbe6ef841c5b38425f8d29ce4d90ede1afe76ff231a",
+      "role": "orchestrator",
+      "stage": "developer",
+      "status": "implement",
+      "timestamp": "2026-12-08T23:47:32Z"
+    },
+    {
+      "detail": "14 tracked changes and 2 new in-scope files, including the Step A report. Four pre-existing immutable context files excluded from the count. Report privacy scan PASS.",
+      "developer_step": "A",
+      "event": "developer_step_done",
+      "expected_validator_failures": [
+        "validate_agents.py --cli: 12 role-level findings across the six TOMLs (write permission matrix, question authority/path, and Coordinator common prohibitions)",
+        "test_harness_hardening.py: test_static_roles_and_docs_links"
+      ],
+      "files_changed_count": 16,
+      "role": "orchestrator",
+      "stage": "developer",
+      "status": "implement",
+      "timestamp": "2026-12-09T00:27:26Z"
+    },
+    {
+      "decision": "D7",
+      "developer_step": "B",
+      "event": "handoff_published",
+      "hashes": {
+        "handoff": "f8305d0d0f17c7b74a234cf640e5b56000b01d59f121ea4c3a7c9c49b5695934",
+        "plan": "d47c2ad5fd50f14741bf7e0345cd52757244ccc3be7230cfad2a07ab1995d908",
+        "spec": "35dcf231526f608afaa2b86b1a05bc6422902ff64694abfa2e5e93f4736b95cc"
+      },
+      "receiving_worktree_id": "task",
+      "revision": "d494ce51c45566a7f5b337e06546a5610e8d1886d052590d58c85083695485ac",
+      "role": "orchestrator",
+      "source_worktree_id": "control",
+      "stage": "developer",
+      "status": "implement",
+      "timestamp": "2026-12-09T00:27:26Z"
+    },
+    {
+      "detail": "Step B handoff published and synced. context-check verified the immutable Task snapshot.",
+      "developer_step": "B",
+      "event": "stage_ready",
+      "revision": "d494ce51c45566a7f5b337e06546a5610e8d1886d052590d58c85083695485ac",
+      "role": "orchestrator",
+      "stage": "developer",
+      "status": "implement",
+      "timestamp": "2026-12-09T00:27:26Z"
+    },
+    {
+      "changed_files": [
+        "tools/scripts/harness_state.py",
+        "tools/scripts/harness_guard.py",
+        ".github/tasks/state.template.json",
+        ".github/tasks/task-HARNESS-RUNTIME-002-dev-report.md"
+      ],
+      "detail": "Step B changes are within the allowlist. The known static validator test failure carries forward to Step C.",
+      "developer_step": "B",
+      "event": "developer_step_done",
+      "expected_validator_failures": [
+        "test_harness_hardening.py: test_static_roles_and_docs_links"
+      ],
+      "role": "orchestrator",
+      "stage": "developer",
+      "status": "implement",
+      "timestamp": "2026-12-09T00:54:09Z",
+      "verification": {
+        "failed": 1,
+        "passed": 26,
+        "privacy_scan": "PASS",
+        "skipped": 1
+      }
+    },
+    {
+      "corrective_rule": "Read the displayed prompt options and select by text. Never select auto mode or don't ask again.",
+      "detail": "A Coordinator keystroke selected Claude auto mode for the remainder of the Step B turn.",
+      "developer_step": "B",
+      "event": "incident_recorded",
+      "evidence": "Plan section 19 records the Coordinator's verification of the incident effects. Orchestrator independently verified the Task file inventory.",
+      "incident_id": "INC-3",
+      "role": "orchestrator",
+      "stage": "developer",
+      "status": "implement",
+      "timestamp": "2026-12-09T00:54:09Z",
+      "verified_effects": {
+        "control_worktree_changed": false,
+        "original_checkout_changed": false,
+        "out_of_allowlist_writes": false,
+        "state_changed": false
+      }
+    },
+    {
+      "decision": "D7",
+      "developer_step": "C",
+      "event": "handoff_published",
+      "hashes": {
+        "handoff": "819d638a7f9e0db3472ddc7f2a1a5cc17fea0f5355fe9faff241cb4410c8e942",
+        "plan": "60847ffddccf80e416fface207da04e7b1593c5a1bdd6e3645c9a9fda05cbe38",
+        "spec": "35dcf231526f608afaa2b86b1a05bc6422902ff64694abfa2e5e93f4736b95cc"
+      },
+      "receiving_worktree_id": "task",
+      "revision": "d38021f898d3c34761eb0acbfce3daa507f59a8054320ceef1cb1fe2eaaf91fe",
+      "role": "orchestrator",
+      "source_worktree_id": "control",
+      "stage": "developer",
+      "status": "implement",
+      "timestamp": "2026-12-09T00:54:09Z"
+    },
+    {
+      "detail": "Step C handoff published and synced. context-check verified the immutable Task snapshot.",
+      "developer_step": "C",
+      "event": "stage_ready",
+      "revision": "d38021f898d3c34761eb0acbfce3daa507f59a8054320ceef1cb1fe2eaaf91fe",
+      "role": "orchestrator",
+      "stage": "developer",
+      "status": "implement",
+      "timestamp": "2026-12-09T00:54:09Z"
+    },
+    {
+      "changed_files": [
+        "tools/scripts/validate_agents.py",
+        "tools/scripts/test_harness_hardening.py",
+        "tools/scripts/test_harness_runtime.py",
+        ".github/tasks/task-HARNESS-RUNTIME-002-dev-report.md",
+        ".github/tasks/task-HARNESS-RUNTIME-002-questions.md"
+      ],
+      "developer_step": "C",
+      "event": "developer_step_done",
+      "role": "orchestrator",
+      "stage": "developer",
+      "status": "implement",
+      "timestamp": "2026-12-09T01:24:57Z",
+      "verification": {
+        "git_diff_check_exit_code": 0,
+        "hardening": {
+          "exit_code": 0,
+          "passed": 27,
+          "result": "OK",
+          "skipped": 1,
+          "total": 28
+        },
+        "not_run": [
+          "test_symlink_alias_refused",
+          "test_real_symlink_refused_when_host_permits",
+          "test_truncated_transcript_marker_rejected (HR2-C-7T)"
+        ],
+        "privacy_scan": {
+          "decision_by": "coordinator",
+          "decision_id": "HR2-ORCH6-PRIVACY",
+          "exceptions": [
+            {
+              "base_categories": [
+                "personal-path"
+              ],
+              "categories": [
+                "personal-path"
+              ],
+              "line": 35,
+              "path": ".github/agents/terra.agent.md",
+              "reason": "Pre-existing legacy path. Step A added only a banner.",
+              "user_follow_up": "The pre-existing legacy path stays open for the user."
+            },
+            {
+              "base_categories": [
+                "personal-path",
+                "secret"
+              ],
+              "categories": [
+                "personal-path",
+                "secret"
+              ],
+              "path": "tools/scripts/test_harness_hardening.py",
+              "reason": "Pre-existing privacy-test fixtures."
+            }
+          ],
+          "exit_code": 1,
+          "result": "Both findings match the base and are accepted. All other scanned files passed."
+        },
+        "runtime": {
+          "exit_code": 0,
+          "passed": 78,
+          "result": "OK",
+          "skipped": 2,
+          "total": 80
+        },
+        "validator_cli_exit_code": 0,
+        "validator_ready_exit_code": 2
+      }
+    },
+    {
+      "decision_id": "HR2-C-7T",
+      "detail": "Plan section 6 item 7 truncation-marker rejection remains a visible skip. The verbatim-hash and leak-block checks ran.",
+      "event": "coordinator_decision",
+      "option": 1,
+      "result": "NOT RUN",
+      "role": "orchestrator",
+      "stage": "developer",
+      "status": "implement",
+      "timestamp": "2026-12-09T01:24:57Z",
+      "user_follow_up": "Decide whether a capture tool and its truncation-marker test should become a follow-up Task."
+    },
+    {
+      "event": "handoff_published",
+      "hashes": {
+        "handoff": "ac26fd9b0001f6ab34251877245277b6b40959c42210901732502d055be4c37c",
+        "plan": "cc9e908fca95ec19bbdadfa6276d0243476d3f050b32ec382fee29aa904c217f",
+        "spec": "35dcf231526f608afaa2b86b1a05bc6422902ff64694abfa2e5e93f4736b95cc"
+      },
+      "receiving_role": "reviewer",
+      "receiving_worktree_id": "task",
+      "revision": "35d413e143a021f40c4f94c5264848fde094483af3b7d5b02e57631ba18b1ea2",
+      "role": "orchestrator",
+      "source_worktree_id": "control",
+      "stage": "reviewer",
+      "status": "review",
+      "timestamp": "2026-12-09T01:24:57Z"
+    },
+    {
+      "detail": "Reviewer handoff published and synced. context-check verified the immutable Task snapshot.",
+      "event": "stage_ready",
+      "revision": "35d413e143a021f40c4f94c5264848fde094483af3b7d5b02e57631ba18b1ea2",
+      "role": "orchestrator",
+      "stage": "reviewer",
+      "status": "review",
+      "timestamp": "2026-12-09T01:24:57Z"
+    },
+    {
+      "event": "reviewer-reject",
+      "from": "review",
+      "returns": 1,
+      "to": "fixing",
+      "verdict_id": "RT2-REVIEW-1"
+    },
+    {
+      "detective_check": {
+        "changed_count": 0,
+        "result": "PASS"
+      },
+      "event": "reviewer_done",
+      "finding_ids": [
+        "R1",
+        "R2",
+        "R3",
+        "R4",
+        "R5"
+      ],
+      "report_path": ".github/tasks/task-HARNESS-RUNTIME-002-review.md",
+      "report_sha256": "1ddeb3f14d7a9319bf3326b070e1333dd0ec939b74086b67260363969e453705",
+      "role": "orchestrator",
+      "stage": "developer",
+      "status": "fixing",
+      "timestamp": "2026-12-09T02:01:43Z",
+      "verdict": "RETURN",
+      "verdict_id": "RT2-REVIEW-1"
+    },
+    {
+      "event": "return_recorded",
+      "returns": 1,
+      "role": "orchestrator",
+      "stage": "developer",
+      "status": "fixing",
+      "timestamp": "2026-12-09T02:01:43Z",
+      "verdict_id": "RT2-REVIEW-1"
+    },
+    {
+      "developer_step": "D",
+      "event": "handoff_published",
+      "hashes": {
+        "handoff": "1c951e15e01d1e6421b11d270c1eafc712bfcbe12116f4d12fc189dccb957adc",
+        "plan": "dee787aefb209a840a869b764b0c0726236671d9415c36cda3cd3a53437298cb",
+        "spec": "35dcf231526f608afaa2b86b1a05bc6422902ff64694abfa2e5e93f4736b95cc"
+      },
+      "purpose": "fixing",
+      "receiving_role": "developer",
+      "receiving_worktree_id": "task",
+      "revision": "53acd275fa0176dbcce59c868819103ae90e0848a497130540ef7a9e22b2121d",
+      "role": "orchestrator",
+      "source_worktree_id": "control",
+      "stage": "developer",
+      "status": "fixing",
+      "timestamp": "2026-12-09T02:01:43Z"
+    },
+    {
+      "detail": "Developer fixing handoff published and synced. context-check verified the immutable Task snapshot.",
+      "developer_step": "D",
+      "event": "stage_ready",
+      "revision": "53acd275fa0176dbcce59c868819103ae90e0848a497130540ef7a9e22b2121d",
+      "role": "orchestrator",
+      "stage": "developer",
+      "status": "fixing",
+      "timestamp": "2026-12-09T02:01:43Z"
+    },
+    {
+      "detail": "At Coordinator instruction, begin and finish were recorded retroactively for the Reviewer run on 2026-12-08, approximately 22:29\u201322:51 local time, using the hyphenated dispatch ID because of F6. Future dispatches must be bracketed by begin at start and finish at completion. Before recording the markers, the Orchestrator atomically replaced the personal path in worktrees[0] with approved worktree metadata (F7).",
+      "dispatch_id": "term-b81e1458-71b4-4566-bf69-5bd4ad16fc01",
+      "event": "note",
+      "finding_ids": [
+        "F6",
+        "F7"
+      ],
+      "original_terminal_handle": "term_b81e1458-71b4-4566-bf69-5bd4ad16fc01",
+      "retroactive": true,
+      "role": "orchestrator",
+      "stage": "developer",
+      "status": "fixing",
+      "timestamp": "2026-12-09T02:01:43Z",
+      "verdict_id": "RT2-REVIEW-1"
+    },
+    {
+      "event": "developer-done",
+      "from": "fixing",
+      "returns": 1,
+      "to": "review",
+      "verdict_id": null
+    },
+    {
+      "developer_step": "D",
+      "dispatch_id": "rt2-dev-fix1",
+      "event": "developer_step_done",
+      "fixing_round": 1,
+      "role": "orchestrator",
+      "stage": "reviewer",
+      "status": "review",
+      "timestamp": "2026-12-09T02:23:33Z",
+      "verification": {
+        "git_diff_check_exit_code": 0,
+        "hardening": {
+          "exit_code": 0,
+          "passed": 27,
+          "result": "OK",
+          "skipped": 1,
+          "total": 28
+        },
+        "not_run": [
+          "real symlink fixtures",
+          "truncation-marker rejection (HR2-C-7T)"
+        ],
+        "privacy_scan": {
+          "baseline_matched_exceptions": {
+            ".github/agents/terra.agent.md": [
+              "personal-path"
+            ],
+            "tools/scripts/test_harness_hardening.py": [
+              "personal-path",
+              "secret"
+            ]
+          },
+          "result": "PASS"
+        },
+        "runtime": {
+          "exit_code": 0,
+          "passed": 110,
+          "result": "OK",
+          "skipped": 2,
+          "total": 112
+        },
+        "validator_cli_exit_code": 0,
+        "validator_ready_exit_code": 2
+      }
+    },
+    {
+      "event": "handoff_published",
+      "hashes": {
+        "handoff": "fd915cfbb13b01e8178bba36122922335cc8784a5e54a792dc0d902b396d08e9",
+        "plan": "5ef54af8e77dd8e01a42d5bed898a081571239de0c0a48d888885b064d724918",
+        "spec": "35dcf231526f608afaa2b86b1a05bc6422902ff64694abfa2e5e93f4736b95cc"
+      },
+      "receiving_role": "reviewer",
+      "receiving_worktree_id": "task",
+      "review_round": 2,
+      "revision": "1769a4ba6084ca5a1311892b0d3c4e412c23259bd5a79f8cadfaa90333b471e6",
+      "role": "orchestrator",
+      "source_worktree_id": "control",
+      "stage": "reviewer",
+      "status": "review",
+      "timestamp": "2026-12-09T02:23:33Z"
+    },
+    {
+      "detail": "Reviewer round 2 handoff published and synced. context-check verified the immutable Task snapshot.",
+      "dispatch_id": "rt2-reviewer2",
+      "event": "stage_ready",
+      "review_round": 2,
+      "revision": "1769a4ba6084ca5a1311892b0d3c4e412c23259bd5a79f8cadfaa90333b471e6",
+      "role": "orchestrator",
+      "stage": "reviewer",
+      "status": "review",
+      "timestamp": "2026-12-09T02:23:33Z"
+    },
+    {
+      "event": "reviewer-reject",
+      "from": "review",
+      "returns": 2,
+      "to": "fixing",
+      "verdict_id": "RT2-REVIEW-2"
+    },
+    {
+      "detective_check": {
+        "changed_count": 0,
+        "result": "PASS"
+      },
+      "dispatch_id": "rt2-reviewer2",
+      "event": "reviewer_done",
+      "finding_ids": [
+        "R2-1",
+        "R2-2",
+        "R2-3",
+        "R2-4"
+      ],
+      "first_emission_disposition": "Replaced by Reviewer for privacy before capture",
+      "first_emission_sha256": "d80eedc24899e33096f6e698c66b0bddd30dd497299b7e0cb6560935d53aca36",
+      "report_path": ".github/tasks/task-HARNESS-RUNTIME-002-review.md",
+      "report_sha256": "7950c193e7d79a61e65f32643e682f9b6f9ae1462208ea77daed9a6491633521",
+      "review_round": 2,
+      "role": "orchestrator",
+      "stage": "developer",
+      "status": "fixing",
+      "timestamp": "2026-12-09T02:57:41Z",
+      "verdict": "RETURN",
+      "verdict_id": "RT2-REVIEW-2"
+    },
+    {
+      "event": "return_recorded",
+      "returns": 2,
+      "role": "orchestrator",
+      "stage": "developer",
+      "status": "fixing",
+      "timestamp": "2026-12-09T02:57:41Z",
+      "verdict_id": "RT2-REVIEW-2"
+    },
+    {
+      "developer_step": "E",
+      "event": "handoff_published",
+      "hashes": {
+        "handoff": "da37d1aeee40a7e61ac7a6f479037466ec4db5aff2a0addb55b27bb6e153eb3d",
+        "plan": "5f18feb177acc08e1f8ffd03293ec9e3a7a519e54b1a177c2350ff9f32c45737",
+        "spec": "35dcf231526f608afaa2b86b1a05bc6422902ff64694abfa2e5e93f4736b95cc"
+      },
+      "purpose": "fixing 2",
+      "receiving_role": "developer",
+      "receiving_worktree_id": "task",
+      "revision": "9ed141560996e1d2e6f77afc39a7386df06eacc131ad51c3ce811b142c3c7b03",
+      "role": "orchestrator",
+      "source_worktree_id": "control",
+      "stage": "developer",
+      "status": "fixing",
+      "timestamp": "2026-12-09T02:57:41Z"
+    },
+    {
+      "detail": "Fixing 2 handoff published and synced. context-check verified the Task snapshot.",
+      "developer_step": "E",
+      "dispatch_id": "rt2-dev-fix2",
+      "event": "stage_ready",
+      "revision": "9ed141560996e1d2e6f77afc39a7386df06eacc131ad51c3ce811b142c3c7b03",
+      "role": "orchestrator",
+      "stage": "developer",
+      "status": "fixing",
+      "timestamp": "2026-12-09T02:57:41Z"
+    },
+    {
+      "event": "developer-done",
+      "from": "fixing",
+      "returns": 2,
+      "to": "review",
+      "verdict_id": null
+    },
+    {
+      "developer_step": "E",
+      "dispatch_id": "rt2-dev-fix2",
+      "event": "developer_step_done",
+      "fixing_round": 2,
+      "role": "orchestrator",
+      "stage": "reviewer",
+      "status": "review",
+      "timestamp": "2026-12-09T03:15:37Z",
+      "verification": {
+        "git_diff_check_exit_code": 0,
+        "hardening": {
+          "exit_code": 0,
+          "passed": 27,
+          "result": "OK",
+          "skipped": 1,
+          "total": 28
+        },
+        "not_run": [
+          "symlink fixtures",
+          "truncation-marker rejection (HR2-C-7T)"
+        ],
+        "privacy_scan": {
+          "baseline_matched_exceptions": {
+            ".github/agents/terra.agent.md": [
+              "personal-path"
+            ],
+            "tools/scripts/test_harness_hardening.py": [
+              "personal-path",
+              "secret"
+            ]
+          },
+          "result": "PASS"
+        },
+        "runtime": {
+          "exit_code": 0,
+          "passed": 128,
+          "result": "OK",
+          "skipped": 2,
+          "total": 130
+        },
+        "validator_cli_exit_code": 0,
+        "validator_ready_exit_code": 2
+      }
+    },
+    {
+      "event": "handoff_published",
+      "hashes": {
+        "handoff": "511d48d2840cfa1af657620b2c0014f971a4e5ebdc8255b4348805c2ded2ed2e",
+        "plan": "efbcb0f550e92254d263c577724d51fb1a8a3aa73149194f3e6357a4d6abc355",
+        "spec": "35dcf231526f608afaa2b86b1a05bc6422902ff64694abfa2e5e93f4736b95cc"
+      },
+      "receiving_role": "reviewer",
+      "receiving_worktree_id": "task",
+      "review_round": 3,
+      "revision": "6810a45f6d18c826742df288eb5ba98008eab99d6d4b3e8edd41dbf563b1f6b1",
+      "role": "orchestrator",
+      "source_worktree_id": "control",
+      "stage": "reviewer",
+      "status": "review",
+      "timestamp": "2026-12-09T03:15:37Z"
+    },
+    {
+      "detail": "Round 3 handoff published, synchronized and verified by context-check.",
+      "dispatch_id": "rt2-reviewer3",
+      "event": "stage_ready",
+      "review_round": 3,
+      "revision": "6810a45f6d18c826742df288eb5ba98008eab99d6d4b3e8edd41dbf563b1f6b1",
+      "role": "orchestrator",
+      "stage": "reviewer",
+      "status": "review",
+      "timestamp": "2026-12-09T03:15:37Z"
+    },
+    {
+      "event": "reviewer-reject",
+      "from": "review",
+      "returns": 3,
+      "to": "coordinator-review",
+      "verdict_id": "RT2-REVIEW-3"
+    },
+    {
+      "blocking_finding_ids": [
+        "R3-1"
+      ],
+      "detective_check": {
+        "changed_count": 0,
+        "result": "PASS"
+      },
+      "dispatch_id": "rt2-reviewer3",
+      "event": "reviewer_done",
+      "finding_ids": [
+        "R3-1"
+      ],
+      "report_path": ".github/tasks/task-HARNESS-RUNTIME-002-review.md",
+      "report_sha256": "a523a717b00ac4eb899eb13460ba8564865b39d7b992593e9133d60a4e262997",
+      "review_round": 3,
+      "role": "orchestrator",
+      "stage": "coordinator",
+      "status": "coordinator-review",
+      "timestamp": "2026-12-09T03:31:31Z",
+      "verdict": "RETURN",
+      "verdict_id": "RT2-REVIEW-3"
+    },
+    {
+      "detail": "return limit reached: coordinator-review; escalated to the user by the Coordinator; no handoff and no worker started",
+      "dispatch_id": "rt2-reviewer3",
+      "event": "note",
+      "review_round": 3,
+      "role": "orchestrator",
+      "stage": "coordinator",
+      "status": "coordinator-review",
+      "timestamp": "2026-12-09T03:31:31Z",
+      "verdict_id": "RT2-REVIEW-3"
+    },
+    {
+      "event": "human-continue",
+      "from": "coordinator-review",
+      "returns": 3,
+      "to": "fixing",
+      "verdict_id": null
+    },
+    {
+      "decisions": {
+        "D10": "Gate reports ready for commit or returns an adjustment to the Coordinator. Replan consumes no return. Integration approvals remain separate.",
+        "D11": "Truncation-marker rejection stays NOT RUN. CLI maps inventory help output. Capture-tool follow-up remains open.",
+        "D12": "Replace the personal paths on the authorized legacy guidance line with placeholders and remove that privacy exception.",
+        "D13": "Workers may write their logs and reports. Keep the detective check mandatory after each turn and require Gate to verify its results.",
+        "D14": "Move Task artifacts and evidence into the Task directory after Gate. QA places evidence there directly.",
+        "D8": "Prefer relative paths and identifiers. Accept necessary absolute paths with an explicit reason. Refuse personal paths and secrets.",
+        "D9": "Close INC-3 with no action."
+      },
+      "event": "human_continuation",
+      "ref": "USER-2026-12-09-CONT-1",
+      "returns": 3,
+      "role": "orchestrator",
+      "stage": "developer",
+      "status": "fixing",
+      "timestamp": "2026-12-09T23:21:15Z"
+    },
+    {
+      "event": "handoff_published",
+      "hashes": {
+        "handoff": "3add02a0e06c628fc1bfc8fc163a32455c7d53d0efb775ac6753bf4f87d10085",
+        "plan": "4e45e548d2f5e5c6c00978876f5db8d7dbb9f477c4f3b93a53b936aadedd5c9a",
+        "spec": "35dcf231526f608afaa2b86b1a05bc6422902ff64694abfa2e5e93f4736b95cc"
+      },
+      "purpose": "fixing 3",
+      "receiving_role": "developer",
+      "receiving_worktree_id": "task",
+      "revision": "81b505267eba4993e3fef297dec1b68e0ba092acc9c4b225200bfb6c98def062",
+      "role": "orchestrator",
+      "source_worktree_id": "control",
+      "stage": "developer",
+      "status": "fixing",
+      "timestamp": "2026-12-09T23:21:15Z"
+    },
+    {
+      "detail": "Handoff published, synchronized, and verified by context-check.",
+      "dispatch_id": "rt2-dev-fix3",
+      "event": "stage_ready",
+      "purpose": "fixing 3",
+      "revision": "81b505267eba4993e3fef297dec1b68e0ba092acc9c4b225200bfb6c98def062",
+      "role": "orchestrator",
+      "stage": "developer",
+      "status": "fixing",
+      "timestamp": "2026-12-09T23:21:15Z"
+    },
+    {
+      "event": "developer-done",
+      "from": "fixing",
+      "returns": 3,
+      "to": "review",
+      "verdict_id": null
+    },
+    {
+      "developer_step": "F",
+      "dispatch_id": "rt2-dev-fix3",
+      "event": "developer_step_done",
+      "fixing_round": 3,
+      "role": "orchestrator",
+      "stage": "reviewer",
+      "status": "review",
+      "timestamp": "2026-12-09T23:38:30Z",
+      "verification": {
+        "git_diff_check_exit_code": 0,
+        "hardening": {
+          "exit_code": 0,
+          "passed": 27,
+          "result": "OK",
+          "skipped": 1,
+          "total": 28
+        },
+        "not_run": [
+          "Skipped suite fixtures",
+          "Truncation-marker rejection (HR2-C-7T)"
+        ],
+        "privacy_scan": {
+          "baseline_matched_exceptions": {
+            "tools/scripts/test_harness_hardening.py": [
+              "personal-path",
+              "secret"
+            ]
+          },
+          "result": "PASS"
+        },
+        "runtime": {
+          "exit_code": 0,
+          "passed": 137,
+          "result": "OK",
+          "skipped": 2,
+          "total": 139
+        },
+        "validator_cli_exit_code": 0,
+        "validator_ready_exit_code": 2
+      }
+    },
+    {
+      "event": "handoff_published",
+      "hashes": {
+        "handoff": "09f477c9c1d0fa137f8901be42c1f0e83791085db8f6805a65495a416863fa4c",
+        "plan": "1a4697f99ad4981c8b6a40298b459837ab6367a08367d5c74f720fb8d3279415",
+        "spec": "35dcf231526f608afaa2b86b1a05bc6422902ff64694abfa2e5e93f4736b95cc"
+      },
+      "receiving_role": "reviewer",
+      "receiving_worktree_id": "task",
+      "review_round": 4,
+      "revision": "0e4afa415564151ae614271e8ad075f35f1f11a6da4c4955ae6b76dc9eb0f26f",
+      "role": "orchestrator",
+      "source_worktree_id": "control",
+      "stage": "reviewer",
+      "status": "review",
+      "timestamp": "2026-12-09T23:38:30Z"
+    },
+    {
+      "detail": "Round 4 handoff published, synchronized and verified by context-check.",
+      "dispatch_id": "rt2-reviewer4",
+      "event": "stage_ready",
+      "review_round": 4,
+      "revision": "0e4afa415564151ae614271e8ad075f35f1f11a6da4c4955ae6b76dc9eb0f26f",
+      "role": "orchestrator",
+      "stage": "reviewer",
+      "status": "review",
+      "timestamp": "2026-12-09T23:38:30Z"
+    },
+    {
+      "event": "reviewer-reject",
+      "from": "review",
+      "returns": 4,
+      "to": "coordinator-review",
+      "verdict_id": "RT2-REVIEW-4"
+    },
+    {
+      "blocking_finding_ids": [
+        "R4-1"
+      ],
+      "detective_check": {
+        "changed_count": 0,
+        "result": "PASS"
+      },
+      "dispatch_id": "rt2-reviewer4",
+      "event": "reviewer_done",
+      "finding_ids": [
+        "R4-1"
+      ],
+      "report_path": ".github/tasks/task-HARNESS-RUNTIME-002-review.md",
+      "report_sha256": "930ed5e5a67a5f7d2e0c5086399c885cd5b0c137dcfa0edff914fc2b306d451b",
+      "review_round": 4,
+      "role": "orchestrator",
+      "stage": "coordinator",
+      "status": "coordinator-review",
+      "timestamp": "2026-12-09T23:59:35Z",
+      "verdict": "RETURN",
+      "verdict_id": "RT2-REVIEW-4"
+    },
+    {
+      "detail": "return 4: coordinator-review; escalated to the user by the Coordinator; no handoff and no worker started",
+      "dispatch_id": "rt2-reviewer4",
+      "event": "note",
+      "review_round": 4,
+      "role": "orchestrator",
+      "stage": "coordinator",
+      "status": "coordinator-review",
+      "timestamp": "2026-12-09T23:59:35Z",
+      "verdict_id": "RT2-REVIEW-4"
+    },
+    {
+      "event": "human-continue",
+      "from": "coordinator-review",
+      "returns": 4,
+      "to": "fixing",
+      "verdict_id": null
+    },
+    {
+      "decision": "D15",
+      "event": "human_continuation",
+      "ref": "USER-2026-12-09-CONT-2",
+      "returns": 4,
+      "role": "orchestrator",
+      "stage": "developer",
+      "status": "fixing",
+      "timestamp": "2026-12-10T00:26:42Z"
+    },
+    {
+      "event": "handoff_published",
+      "hashes": {
+        "handoff": "775de1b585e2f451b23c40e3a096ad00df362e9ed939c33a0198e58043fc8208",
+        "plan": "2d2e7b6b379716cff2c164686a9e2676299396dbc6a4f6b1c72c52901a63bc8f",
+        "spec": "35dcf231526f608afaa2b86b1a05bc6422902ff64694abfa2e5e93f4736b95cc"
+      },
+      "purpose": "fixing 4",
+      "receiving_role": "developer",
+      "receiving_worktree_id": "task",
+      "revision": "0c9a0e938bafb61e96e5da748e68fb02e93155ad7c41388290d79ea1c9c7f149",
+      "role": "orchestrator",
+      "source_worktree_id": "control",
+      "stage": "developer",
+      "status": "fixing",
+      "timestamp": "2026-12-10T00:26:42Z"
+    },
+    {
+      "detail": "Handoff published, synchronized and verified by context-check.",
+      "dispatch_id": "rt2-dev-fix4",
+      "event": "stage_ready",
+      "purpose": "fixing 4",
+      "revision": "0c9a0e938bafb61e96e5da748e68fb02e93155ad7c41388290d79ea1c9c7f149",
+      "role": "orchestrator",
+      "stage": "developer",
+      "status": "fixing",
+      "timestamp": "2026-12-10T00:26:42Z"
+    },
+    {
+      "event": "developer-done",
+      "from": "fixing",
+      "returns": 4,
+      "to": "review",
+      "verdict_id": null
+    },
+    {
+      "developer_step": "G",
+      "dispatch_id": "rt2-dev-fix4",
+      "event": "developer_step_done",
+      "fixing_round": 4,
+      "role": "orchestrator",
+      "stage": "reviewer",
+      "status": "review",
+      "timestamp": "2026-12-10T00:55:39Z",
+      "verification": {
+        "git_diff_check_exit_code": 0,
+        "hardening": {
+          "exit_code": 0,
+          "passed": 27,
+          "result": "OK",
+          "skipped": 1,
+          "total": 28
+        },
+        "not_run": [
+          "Skipped suite fixtures",
+          "Truncation-marker rejection (HR2-C-7T)"
+        ],
+        "privacy_scan": {
+          "baseline_matched_exceptions": {
+            "tools/scripts/test_harness_hardening.py": [
+              "personal-path",
+              "secret"
+            ]
+          },
+          "result": "PASS"
+        },
+        "runtime": {
+          "exit_code": 0,
+          "passed": 148,
+          "result": "OK",
+          "skipped": 2,
+          "total": 150
+        },
+        "validator_cli_exit_code": 0,
+        "validator_ready_exit_code": 2
+      }
+    },
+    {
+      "event": "handoff_published",
+      "hashes": {
+        "handoff": "5e014d8b1cfa710d8823da268530e2f909e4cb79a5da6d8003861a18d0f9f47c",
+        "plan": "1dddd7d50c1e1d85282d21f1b745fb393f62f0c7a22c065f97ae7a379052be55",
+        "spec": "35dcf231526f608afaa2b86b1a05bc6422902ff64694abfa2e5e93f4736b95cc"
+      },
+      "receiving_role": "reviewer",
+      "receiving_worktree_id": "task",
+      "review_round": 5,
+      "revision": "ce08e8621262b842fffee46f34f9bdd6632ad10d3795a5300b8d8849d1da3bef",
+      "role": "orchestrator",
+      "source_worktree_id": "control",
+      "stage": "reviewer",
+      "status": "review",
+      "timestamp": "2026-12-10T00:55:39Z"
+    },
+    {
+      "detail": "Round 5 handoff published, synchronized and verified by context-check.",
+      "dispatch_id": "rt2-reviewer5",
+      "event": "stage_ready",
+      "review_round": 5,
+      "revision": "ce08e8621262b842fffee46f34f9bdd6632ad10d3795a5300b8d8849d1da3bef",
+      "role": "orchestrator",
+      "stage": "reviewer",
+      "status": "review",
+      "timestamp": "2026-12-10T00:55:39Z"
+    },
+    {
+      "event": "reviewer-reject",
+      "from": "review",
+      "returns": 5,
+      "to": "coordinator-review",
+      "verdict_id": "RT2-REVIEW-5"
+    },
+    {
+      "blocking_finding_ids": [
+        "R5-1"
+      ],
+      "detective_check": {
+        "changed_count": 0,
+        "result": "PASS"
+      },
+      "dispatch_id": "rt2-reviewer5",
+      "event": "reviewer_done",
+      "finding_ids": [
+        "R5-1"
+      ],
+      "finding_severity": "Medium",
+      "report_path": ".github/tasks/task-HARNESS-RUNTIME-002-review.md",
+      "report_sha256": "503dcb8ca76ae9a2bfa06162baf57f914ab8e3b9aea5b87d589c09ddc191c34d",
+      "review_round": 5,
+      "role": "orchestrator",
+      "stage": "coordinator",
+      "status": "coordinator-review",
+      "timestamp": "2026-12-10T01:14:06Z",
+      "verdict": "RETURN",
+      "verdict_id": "RT2-REVIEW-5"
+    },
+    {
+      "detail": "return 5: coordinator-review; escalated to the user by the Coordinator; no handoff and no worker started",
+      "dispatch_id": "rt2-reviewer5",
+      "event": "note",
+      "review_round": 5,
+      "role": "orchestrator",
+      "stage": "coordinator",
+      "status": "coordinator-review",
+      "timestamp": "2026-12-10T01:14:06Z",
+      "verdict_id": "RT2-REVIEW-5"
+    },
+    {
+      "event": "human-continue",
+      "from": "coordinator-review",
+      "returns": 5,
+      "to": "fixing",
+      "verdict_id": null
+    },
+    {
+      "decision": "D16",
+      "event": "human_continuation",
+      "ref": "USER-2026-12-10-CONT-3",
+      "returns": 5,
+      "role": "orchestrator",
+      "stage": "developer",
+      "status": "fixing",
+      "timestamp": "2026-12-10T03:22:33Z"
+    },
+    {
+      "event": "handoff_published",
+      "hashes": {
+        "handoff": "9d065b14ac11abb00cb6dc3bf2bfc499d37f1322ab945b0f8eb63e0a6ba1e04b",
+        "plan": "a379b3b69d51ae8c0900b596b55add0d6a385d52e7c7a38779db15d6b09d20cc",
+        "spec": "b96273f028b87e90757ea6666e624d05b8f7beea4adff248a9435faa09944ad5"
+      },
+      "purpose": "fixing 5",
+      "receiving_role": "developer",
+      "receiving_worktree_id": "task",
+      "revision": "236693d040339ab5001757fa95aded116b2d8244e5ecc1aa0e17dfc6f49afa5f",
+      "role": "orchestrator",
+      "source_worktree_id": "control",
+      "stage": "developer",
+      "status": "fixing",
+      "timestamp": "2026-12-10T03:22:33Z"
+    },
+    {
+      "detail": "Handoff published, synchronized and verified by context-check.",
+      "dispatch_id": "rt2-dev-fix5",
+      "event": "stage_ready",
+      "purpose": "fixing 5",
+      "revision": "236693d040339ab5001757fa95aded116b2d8244e5ecc1aa0e17dfc6f49afa5f",
+      "role": "orchestrator",
+      "stage": "developer",
+      "status": "fixing",
+      "timestamp": "2026-12-10T03:22:33Z"
+    },
+    {
+      "event": "developer-done",
+      "from": "fixing",
+      "returns": 5,
+      "to": "review",
+      "verdict_id": null
+    },
+    {
+      "developer_step": "H",
+      "dispatch_id": "rt2-dev-fix5",
+      "event": "developer_step_done",
+      "fixing_round": 5,
+      "role": "orchestrator",
+      "stage": "reviewer",
+      "status": "review",
+      "timestamp": "2026-12-10T03:39:15Z",
+      "verification": {
+        "git_diff_check_exit_code": 0,
+        "hardening": {
+          "exit_code": 0,
+          "passed": 28,
+          "result": "OK",
+          "skipped": 0,
+          "total": 28
+        },
+        "not_run": [
+          "Truncation-marker rejection (HR2-C-7T)"
+        ],
+        "privacy_scan": {
+          "baseline_matched_exceptions": {
+            "tools/scripts/test_harness_hardening.py": [
+              "personal-path",
+              "secret"
+            ]
+          },
+          "result": "PASS"
+        },
+        "runtime": {
+          "exit_code": 0,
+          "passed": 149,
+          "result": "OK",
+          "skipped": 1,
+          "total": 150
+        },
+        "validator_cli_exit_code": 0,
+        "validator_ready_exit_code": 2
+      }
+    },
+    {
+      "event": "handoff_published",
+      "hashes": {
+        "handoff": "23aff6e3ac53772c8d47b70bd21eae150f96efa1593efe86bf98b33f24a33ca0",
+        "plan": "c1fe2a3d03a95dcaea1400f4ad64d2c4cc040c4a37e81e6077bbf33515ed3aba",
+        "spec": "b96273f028b87e90757ea6666e624d05b8f7beea4adff248a9435faa09944ad5"
+      },
+      "receiving_role": "reviewer",
+      "receiving_worktree_id": "task",
+      "review_round": 6,
+      "revision": "8bde8ed8e1d986f230d2a56f04548e45fa794ce3af7ec71b70f4de90e5a67687",
+      "role": "orchestrator",
+      "source_worktree_id": "control",
+      "stage": "reviewer",
+      "status": "review",
+      "timestamp": "2026-12-10T03:39:15Z"
+    },
+    {
+      "detail": "Round 6 handoff published, synchronized and verified by context-check.",
+      "dispatch_id": "rt2-reviewer6",
+      "event": "stage_ready",
+      "review_round": 6,
+      "revision": "8bde8ed8e1d986f230d2a56f04548e45fa794ce3af7ec71b70f4de90e5a67687",
+      "role": "orchestrator",
+      "stage": "reviewer",
+      "status": "review",
+      "timestamp": "2026-12-10T03:39:15Z"
+    },
+    {
+      "event": "reviewer-reject",
+      "from": "review",
+      "returns": 6,
+      "to": "coordinator-review",
+      "verdict_id": "RT2-REVIEW-6"
+    },
+    {
+      "blocking_finding_ids": [
+        "R6-1"
+      ],
+      "detective_check": {
+        "changed_count": 0,
+        "result": "PASS"
+      },
+      "dispatch_id": "rt2-reviewer6",
+      "event": "reviewer_done",
+      "finding_ids": [
+        "R6-1"
+      ],
+      "finding_severity": "Medium",
+      "report_path": ".github/tasks/task-HARNESS-RUNTIME-002-review.md",
+      "report_sha256": "d3f05bc4c6fee6ccd3efac595e89bee117bbc8c601c540c450a22a517a6d1b75",
+      "review_round": 6,
+      "role": "orchestrator",
+      "stage": "coordinator",
+      "status": "coordinator-review",
+      "timestamp": "2026-12-10T04:11:58Z",
+      "verdict": "RETURN",
+      "verdict_id": "RT2-REVIEW-6"
+    },
+    {
+      "detail": "return 6: coordinator-review; escalated to the user by the Coordinator; no handoff and no worker started",
+      "dispatch_id": "rt2-reviewer6",
+      "event": "note",
+      "review_round": 6,
+      "role": "orchestrator",
+      "stage": "coordinator",
+      "status": "coordinator-review",
+      "timestamp": "2026-12-10T04:11:58Z",
+      "verdict_id": "RT2-REVIEW-6"
+    },
+    {
+      "event": "human-continue",
+      "from": "coordinator-review",
+      "returns": 6,
+      "to": "fixing",
+      "verdict_id": null
+    },
+    {
+      "decision": "D17",
+      "event": "human_continuation",
+      "ref": "USER-2026-12-14-CONT-4",
+      "returns": 6,
+      "role": "orchestrator",
+      "stage": "developer",
+      "status": "fixing",
+      "timestamp": "2026-12-14T18:55:46Z"
+    },
+    {
+      "event": "handoff_published",
+      "hashes": {
+        "handoff": "75a33596f75bdc8bdacf1fb8969e771089f025263cac5c9ce66cd4d3c5cfc234",
+        "plan": "28e38e4b52ba79b708358df0dbce11f947c48472afb411a61b0d2467d1d12bd7",
+        "spec": "85b9c80eb8b50936689bccc23ff57d5de0ee2ae1f058c3d0072150c30a5ab049"
+      },
+      "purpose": "fixing 6",
+      "receiving_role": "developer",
+      "receiving_worktree_id": "task",
+      "revision": "6583550e1d5ea079943958919d2a2c7b345adb63a7f21910566d2d3c3a7e6d0c",
+      "role": "orchestrator",
+      "source_worktree_id": "control",
+      "stage": "developer",
+      "status": "fixing",
+      "timestamp": "2026-12-14T18:55:46Z"
+    },
+    {
+      "detail": "Handoff published, synchronized and verified by context-check.",
+      "dispatch_id": "rt2-dev-fix6",
+      "event": "stage_ready",
+      "purpose": "fixing 6",
+      "revision": "6583550e1d5ea079943958919d2a2c7b345adb63a7f21910566d2d3c3a7e6d0c",
+      "role": "orchestrator",
+      "stage": "developer",
+      "status": "fixing",
+      "timestamp": "2026-12-14T18:55:46Z"
+    },
+    {
+      "event": "developer-done",
+      "from": "fixing",
+      "returns": 6,
+      "to": "review",
+      "verdict_id": null
+    },
+    {
+      "developer_step": "I",
+      "dispatch_id": "rt2-dev-fix6",
+      "event": "developer_step_done",
+      "fixing_round": 6,
+      "micro_correction": "Moved the Refresh paragraph after the hardening discovery bullet list and restored the original bullet.",
+      "role": "orchestrator",
+      "stage": "reviewer",
+      "status": "review",
+      "timestamp": "2026-12-14T19:18:28Z",
+      "verification": {
+        "detective_check": {
+          "changed_count": 5,
+          "result": "PASS",
+          "source": "Coordinator plan section 37"
+        },
+        "git_diff_check_exit_code": 0,
+        "hardening": {
+          "exit_code": 0,
+          "passed": 27,
+          "result": "OK",
+          "skipped": 1,
+          "total": 28
+        },
+        "not_run": [
+          "HR2-C-7T truncation-marker rejection (D17)",
+          "Runtime real symlink fixture",
+          "Hardening symlink alias fixture"
+        ],
+        "privacy_scan": {
+          "files": [
+            ".github/tasks/Roadmap.md",
+            "docs/harness/orca-native.md",
+            "docs/harness/hardening.md",
+            ".github/tasks/task-HARNESS-RUNTIME-002-questions.md",
+            ".github/tasks/task-HARNESS-RUNTIME-002-dev-report.md"
+          ],
+          "result": "PASS"
+        },
+        "runtime": {
+          "exit_code": 0,
+          "passed": 148,
+          "result": "OK",
+          "skipped": 2,
+          "total": 150
+        },
+        "validator_cli_exit_code": 0,
+        "validator_ready_exit_code": 2
+      }
+    },
+    {
+      "event": "handoff_published",
+      "hashes": {
+        "handoff": "ffe08528122ddd426caefc06358a7a378368e0466d96c9a3d220166178b9a04c",
+        "plan": "acbe0411fab0c7da7bf1c0c9b614369c15b378a17ad1dbd888a4903321dca962",
+        "spec": "85b9c80eb8b50936689bccc23ff57d5de0ee2ae1f058c3d0072150c30a5ab049"
+      },
+      "receiving_role": "reviewer",
+      "receiving_worktree_id": "task",
+      "review_round": 7,
+      "revision": "0ca220e54909f64ed54edab3151d759c51daf224ceb63bd571412846f51613cd",
+      "role": "orchestrator",
+      "source_worktree_id": "control",
+      "stage": "reviewer",
+      "status": "review",
+      "timestamp": "2026-12-14T19:18:28Z"
+    },
+    {
+      "detail": "Round 7 full re-review handoff published, synchronized and verified by context-check.",
+      "dispatch_id": "rt2-reviewer7",
+      "event": "stage_ready",
+      "review_round": 7,
+      "revision": "0ca220e54909f64ed54edab3151d759c51daf224ceb63bd571412846f51613cd",
+      "role": "orchestrator",
+      "stage": "reviewer",
+      "status": "review",
+      "timestamp": "2026-12-14T19:18:28Z"
+    },
+    {
+      "event": "reviewer-pass",
+      "from": "review",
+      "returns": 6,
+      "to": "qa",
+      "verdict_id": "RT2-REVIEW-7"
+    },
+    {
+      "capture_worktree_ids": [
+        "control",
+        "task"
+      ],
+      "detail": "Captured the round 7 Reviewer report verbatim in both worktrees.",
+      "detective_check": {
+        "changed_count": 0,
+        "status": "PASS",
+        "verified_by": "Coordinator"
+      },
+      "dispatch_id": "rt2-reviewer7",
+      "event": "note",
+      "not_run": [
+        "HR2-C-7T (D17)",
+        "two host-dependent symlink fixtures"
+      ],
+      "report_path": ".github/tasks/task-HARNESS-RUNTIME-002-review.md",
+      "report_sha256": "4cc0ece0ad277ed7e8d9dcd8482831ca620ee340c813d67bcab107984d70983c",
+      "review_round": 7,
+      "role": "orchestrator",
+      "stage": "qa",
+      "status": "qa",
+      "timestamp": "2026-12-14T19:50:08Z",
+      "verdict": "PASS",
+      "verdict_id": "RT2-REVIEW-7"
+    },
+    {
+      "event": "handoff_published",
+      "hashes": {
+        "handoff": "6771cea35004a9c0ccf4dc7d0baf3001c290d2d0154155e9f3e7fed021f277a5",
+        "plan": "24c5804b331677a634ea9628dbd9257698837d9878c39c94ef55850b2d9a55e1",
+        "spec": "85b9c80eb8b50936689bccc23ff57d5de0ee2ae1f058c3d0072150c30a5ab049"
+      },
+      "receiving_role": "qa",
+      "receiving_worktree_id": "task",
+      "revision": "1deef06cf029f1f99f47afebfa2065bcec4d5623202224b70364920e02833115",
+      "role": "orchestrator",
+      "source_worktree_id": "control",
+      "stage": "qa",
+      "status": "qa",
+      "timestamp": "2026-12-14T20:01:03Z"
+    },
+    {
+      "detail": "QA handoff published, synchronized and verified by context-check.",
+      "dispatch_id": "rt2-qa1",
+      "event": "stage_ready",
+      "revision": "1deef06cf029f1f99f47afebfa2065bcec4d5623202224b70364920e02833115",
+      "role": "orchestrator",
+      "stage": "qa",
+      "status": "qa",
+      "timestamp": "2026-12-14T20:01:03Z"
+    },
+    {
+      "event": "qa-pass",
+      "from": "qa",
+      "returns": 6,
+      "to": "gate",
+      "verdict_id": "RT2-QA-1"
+    },
+    {
+      "behavioral": {
+        "passed": 17,
+        "status": "PASS",
+        "total": 17
+      },
+      "detective_check": {
+        "changed_count": 2,
+        "status": "PASS",
+        "verified_by": "Coordinator",
+        "violations": 0
+      },
+      "dispatch_id": "rt2-qa1",
+      "event": "qa_step_done",
+      "evidence_path": ".github/tasks/task-harness-runtime-002/evidence/task-HARNESS-RUNTIME-002-qa-checks.txt",
+      "evidence_sha256": "84cf03985fc510d93468a6553ba333176ab8e1a269cfbf0c18cbbe99288b1fed",
+      "hardening": {
+        "skipped": 1,
+        "status": "OK",
+        "total": 28
+      },
+      "not_run": [
+        "HR2-C-7T (D17)",
+        "test_real_symlink_refused_when_host_permits",
+        "test_symlink_alias_refused"
+      ],
+      "report_path": ".github/tasks/task-harness-runtime-002/task-HARNESS-RUNTIME-002-qa.md",
+      "report_sha256": "822e4ad6f17da1b2ade8bf926968b909a80a0a97425c7b862034cc52b5ca2673",
+      "role": "orchestrator",
+      "runtime": {
+        "skipped": 2,
+        "status": "OK",
+        "total": 150
+      },
+      "stage": "gate",
+      "status": "gate",
+      "timestamp": "2026-12-14T20:23:02Z",
+      "verdict": "PASS",
+      "verdict_id": "RT2-QA-1"
+    },
+    {
+      "event": "handoff_published",
+      "hashes": {
+        "handoff": "69345b983bd4515e152474a18df70a96b80352d239bf97bde3819e6b2e1bc6e0",
+        "plan": "7dc80953ef53394accd09b637cfd435291cd622389c3f498bf94f2007b1e46e5",
+        "spec": "85b9c80eb8b50936689bccc23ff57d5de0ee2ae1f058c3d0072150c30a5ab049"
+      },
+      "receiving_role": "gate",
+      "receiving_worktree_id": "task",
+      "revision": "4ee75669b0931c00d22411cec2e3d2518251d4e791759c4d0a5fe7f500453dad",
+      "role": "orchestrator",
+      "source_worktree_id": "control",
+      "stage": "gate",
+      "status": "gate",
+      "timestamp": "2026-12-14T20:23:02Z"
+    },
+    {
+      "detail": "Gate handoff published, synchronized and verified by context-check.",
+      "dispatch_id": "rt2-gate1",
+      "event": "stage_ready",
+      "revision": "4ee75669b0931c00d22411cec2e3d2518251d4e791759c4d0a5fe7f500453dad",
+      "role": "orchestrator",
+      "stage": "gate",
+      "status": "gate",
+      "timestamp": "2026-12-14T20:23:02Z"
+    },
+    {
+      "event": "gate-pass",
+      "from": "gate",
+      "returns": 6,
+      "to": "user-approve",
+      "verdict_id": "RT2-GATE-1"
+    },
+    {
+      "detective_check": {
+        "changed_count": 1,
+        "status": "PASS",
+        "verified_by": "Coordinator",
+        "violations": 0
+      },
+      "dispatch_id": "rt2-gate1",
+      "event": "gate_step_done",
+      "not_run": [
+        "HR2-C-7T (D17)",
+        "test_real_symlink_refused_when_host_permits",
+        "test_symlink_alias_refused"
+      ],
+      "report_path": ".github/tasks/task-harness-runtime-002/task-HARNESS-RUNTIME-002-gate.md",
+      "report_sha256": "d96d33a81c64fefe5a1e3f731224939976b1e16252e6c50240edaccd450bbed6",
+      "role": "orchestrator",
+      "stage": "human",
+      "status": "user-approve",
+      "timestamp": "2026-12-14T20:31:45Z",
+      "verdict": "PASS",
+      "verdict_id": "RT2-GATE-1"
+    },
+    {
+      "artifacts": [
+        {
+          "path": ".github/tasks/task-harness-runtime-002/task-HARNESS-RUNTIME-002-spec.md",
+          "sha256": "85b9c80eb8b50936689bccc23ff57d5de0ee2ae1f058c3d0072150c30a5ab049",
+          "source_worktree_id": "control"
+        },
+        {
+          "path": ".github/tasks/task-harness-runtime-002/task-HARNESS-RUNTIME-002-plan.md",
+          "sha256": "61b84708131a17247cfd30f9081687268f7440befeae2f4a828830ac86e39f95",
+          "source_worktree_id": "control"
+        },
+        {
+          "path": ".github/tasks/task-harness-runtime-002/task-HARNESS-RUNTIME-002-handoff.md",
+          "sha256": "69345b983bd4515e152474a18df70a96b80352d239bf97bde3819e6b2e1bc6e0",
+          "source_worktree_id": "control"
+        },
+        {
+          "path": ".github/tasks/task-harness-runtime-002/task-HARNESS-RUNTIME-002-dev-report.md",
+          "sha256": "2e8cbce61a3c57d4cab18f32dfe1a23024c292eb052e98007a1909e25299e165",
+          "source_worktree_id": "task"
+        },
+        {
+          "path": ".github/tasks/task-harness-runtime-002/task-HARNESS-RUNTIME-002-questions.md",
+          "sha256": "1a70213b801ff75b7314539ce9cbd530592df5f87328ddfeeea49d8a85db84be",
+          "source_worktree_id": "task"
+        },
+        {
+          "path": ".github/tasks/task-harness-runtime-002/task-HARNESS-RUNTIME-002-review.md",
+          "sha256": "84823550db254273a10d900dfdfa6d32a65d7c53f5072afa4ec2326edb229f17",
+          "source_worktree_id": "task"
+        }
+      ],
+      "event": "artifacts_migrated",
+      "role": "orchestrator",
+      "stage": "human",
+      "status": "user-approve",
+      "timestamp": "2026-12-14T20:31:45Z"
+    },
+    {
+      "event": "human-approve",
+      "from": "user-approve",
+      "returns": 6,
+      "to": "done",
+      "verdict_id": null
+    },
+    {
+      "checks": [
+        "HARNESS-RUNTIME-002 was at user-approve with no active worker or pending questions; last verdict gate-pass RT2-GATE-1.",
+        "Git status recorded; HEAD matched 6eb368c6355e73d19f9e2ff01550d29b1e406f99; only the original and control worktrees remained; the Task branch was absent.",
+        "All three required integration files were tracked and the scoped diff against HEAD was empty.",
+        "Task directory artifacts were tracked and unmodified; the Gate report SHA-256 matched the last gate_step_done event."
+      ],
+      "detail": "closure_verified",
+      "event": "note",
+      "human_ref": "USER-2026-12-14-APPROVE-RT2",
+      "role": "orchestrator",
+      "stage": "none",
+      "status": "done",
+      "timestamp": "2026-12-14T23:14:34+00:00"
+    }
+  ],
+  "human_approvals": [
+    {
+      "approver": "user",
+      "date": "2026-12-08",
+      "decision": "Implementation of P1\u2013P7 authorized as Task HARNESS-RUNTIME-002.",
+      "id": "D1"
+    },
+    {
+      "approver": "user",
+      "date": "2026-12-08",
+      "decision": "SMOKE-001 is done.",
+      "id": "D2"
+    },
+    {
+      "approver": "user",
+      "date": "2026-12-08",
+      "decision": "Gate replan is allowed and useful.",
+      "id": "D3"
+    },
+    {
+      "approver": "user",
+      "date": "2026-12-08",
+      "decision": "Keep one Orchestrator dispatch per state transition.",
+      "id": "D4"
+    },
+    {
+      "approver": "user",
+      "date": "2026-12-08",
+      "decision": "All P0 probes authorized at once.",
+      "id": "D5"
+    },
+    {
+      "approver": "user",
+      "date": "2026-12-08",
+      "decision": "AGENTS.md is in scope, with .orca/agents/*, .github/agents/* and .github/tasks/Roadmap.md.",
+      "id": "D6"
+    },
+    {
+      "event": "human-continue",
+      "ref": "USER-2026-12-09-CONT-1"
+    },
+    {
+      "event": "human-continue",
+      "ref": "USER-2026-12-09-CONT-2"
+    },
+    {
+      "event": "human-continue",
+      "ref": "USER-2026-12-10-CONT-3"
+    },
+    {
+      "event": "human-continue",
+      "ref": "USER-2026-12-14-CONT-4"
+    },
+    {
+      "event": "human-approve",
+      "ref": "USER-2026-12-14-APPROVE-RT2"
+    }
+  ],
+  "launch": {
+    "admissions": [],
+    "method": null
+  },
+  "pending_questions": [],
+  "returns": 6,
+  "returns_log": [
+    {
+      "counter_after": 1,
+      "event": "reviewer-reject",
+      "finding_ids": [
+        "R1",
+        "R2",
+        "R3",
+        "R4",
+        "R5"
+      ],
+      "from": "review",
+      "verdict_id": "RT2-REVIEW-1"
+    },
+    {
+      "counter_after": 2,
+      "event": "reviewer-reject",
+      "finding_ids": [
+        "R2-1",
+        "R2-2",
+        "R2-3",
+        "R2-4"
+      ],
+      "from": "review",
+      "verdict_id": "RT2-REVIEW-2"
+    },
+    {
+      "counter_after": 3,
+      "event": "reviewer-reject",
+      "finding_ids": [
+        "R3-1"
+      ],
+      "from": "review",
+      "verdict_id": "RT2-REVIEW-3"
+    },
+    {
+      "counter_after": 4,
+      "event": "reviewer-reject",
+      "finding_ids": [
+        "R4-1"
+      ],
+      "from": "review",
+      "verdict_id": "RT2-REVIEW-4"
+    },
+    {
+      "counter_after": 5,
+      "event": "reviewer-reject",
+      "finding_ids": [
+        "R5-1"
+      ],
+      "from": "review",
+      "verdict_id": "RT2-REVIEW-5"
+    },
+    {
+      "counter_after": 6,
+      "event": "reviewer-reject",
+      "finding_ids": [
+        "R6-1"
+      ],
+      "from": "review",
+      "verdict_id": "RT2-REVIEW-6"
+    }
+  ],
+  "schema_version": 2,
+  "stage": "none",
+  "status": "done",
+  "task": "HARNESS-RUNTIME-002",
+  "worktrees": [
+    {
+      "base_sha": "9f05289f48baa8e0b387482fae95c78ed63c8c42",
+      "branch": "chore/harness-runtime-002",
+      "id": "task",
+      "role": "task"
+    },
+    {
+      "base_sha": "9f05289f48baa8e0b387482fae95c78ed63c8c42",
+      "branch": "test/harness-runtime-002-probe",
+      "id": "harness-probe-002",
+      "role": "probe-fixture"
+    }
+  ]
+}

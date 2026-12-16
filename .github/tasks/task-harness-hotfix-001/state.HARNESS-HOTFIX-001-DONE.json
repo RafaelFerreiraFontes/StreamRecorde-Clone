@@ -1,0 +1,778 @@
+{
+  "active_worker": null,
+  "artifact_layout": "task-dir",
+  "base_branch": "chore/orca-multiagent-workflow",
+  "base_sha": "6eb368c6355e73d19f9e2ff01550d29b1e406f99",
+  "continuations": [
+    {
+      "event": "human-approve",
+      "ref": "USER-2026-12-15-HOTFIX-FINAL",
+      "returns_at": 0
+    }
+  ],
+  "dispatches": [
+    {
+      "dispatch_id": "hf1-dev1",
+      "outcome": "done",
+      "role": "developer",
+      "stage": "implement"
+    },
+    {
+      "dispatch_id": "hf1-reviewer1",
+      "outcome": "done",
+      "role": "reviewer",
+      "stage": "review"
+    },
+    {
+      "dispatch_id": "hf1-reviewer2",
+      "outcome": "done",
+      "role": "reviewer",
+      "stage": "review"
+    },
+    {
+      "dispatch_id": "hf1-qa1",
+      "outcome": "done",
+      "role": "qa",
+      "stage": "qa"
+    },
+    {
+      "dispatch_id": "hf1-gate1",
+      "outcome": "done",
+      "role": "gate",
+      "stage": "gate"
+    }
+  ],
+  "events": [
+    {
+      "commands": [
+        "py -3.12 tools/scripts/harness_state.py show --control .",
+        "git rev-parse HEAD",
+        "git rev-parse refs/heads/chore/orca-multiagent-workflow",
+        "git check-ref-format --branch chore/orca-multiagent-workflow",
+        "git check-ref-format refs/heads/chore/orca-multiagent-workflow",
+        "Test-Path -LiteralPath '.github/tasks/task-harness-runtime-002/state.HARNESS-RUNTIME-002-DONE.json'",
+        "Get-FileHash -LiteralPath '.github/tasks/state.json' -Algorithm SHA256",
+        "Single-use PowerShell here-string piped to py -3.12 - with PYTHONDONTWRITEBYTECODE=1"
+      ],
+      "detail": "Exceptional B-1 bootstrap because init rejects the authorized slash-containing base branch.",
+      "event": "incident_recorded",
+      "files_affected": [
+        ".github/tasks/state.json",
+        ".github/tasks/task-harness-runtime-002/state.HARNESS-RUNTIME-002-DONE.json",
+        ".github/tasks/.harness-state.lock"
+      ],
+      "human_ref": "USER-2026-12-14-BOOTSTRAP-B1",
+      "incident_id": "INC-H2",
+      "original_state_sha256": "8c97a1d99c6236912dee9ac0bd660566d7bde607b2b37081e650e3a56414b41e",
+      "planned_verification": [
+        "After archive write, compare parsed JSON with the untouched original held in memory and compare byte SHA-256 values before replacing the control state.",
+        "After persistence, use harness_state.py show and record the new state SHA-256.",
+        "Run harness_guard.py admit for every role and require BLOCKED ADMISSION_MISSING.",
+        "Check for residual lock and temporary files after exit."
+      ],
+      "role": "orchestrator",
+      "stage": "coordinator",
+      "status": "planned",
+      "timestamp": "2026-12-15T01:49:48+00:00"
+    },
+    {
+      "base_sha": "6eb368c6355e73d19f9e2ff01550d29b1e406f99",
+      "branch": "fix/harness-hotfix-001-git-branch-validation",
+      "event": "worktree_created",
+      "id": "task",
+      "role": "orchestrator",
+      "timestamp": "2026-12-15T02:03:12+00:00"
+    },
+    {
+      "event": "handoff_published",
+      "revision": "70232f08e5bdfbd60c76492fee61be324f1b79425a9567a590ed97e6f4a3df63",
+      "role": "orchestrator",
+      "sha256": {
+        "handoff": "ef21c004011987a6482f00382557d7e6b11de7ea766f7728577a26407f3fdf04",
+        "plan": "7cedef6d974ad2ff15686b2e3533d2bba1f23fd7dabf0365ce6c976dd87fccdf",
+        "spec": "b4fda496c8af601aa01dca760376a33022deb431fad5f6843eb42a0bf96c3515"
+      },
+      "timestamp": "2026-12-15T02:11:40+00:00",
+      "worktree_id": "task"
+    },
+    {
+      "dispatch_id": "hf1-dev1",
+      "event": "stage_ready",
+      "revision": "70232f08e5bdfbd60c76492fee61be324f1b79425a9567a590ed97e6f4a3df63",
+      "role": "orchestrator",
+      "stage": "developer",
+      "timestamp": "2026-12-15T02:11:40+00:00",
+      "worktree_id": "task"
+    },
+    {
+      "event": "start-implement",
+      "from": "planned",
+      "returns": 0,
+      "to": "implement",
+      "verdict_id": null
+    },
+    {
+      "detective_check": {
+        "status": "PASS",
+        "verified_by": "coordinator",
+        "violations": 0
+      },
+      "deviations": [
+        "Two existing CLI tests received a patch.object(state, \"verify_base_ref\") line.",
+        "The INIT_INPUT_INVALID refusal text gained a suffix.",
+        "init_state runs git check-ref-format through the branch validator."
+      ],
+      "dispatch_id": "hf1-dev1",
+      "event": "developer_step_done",
+      "files_changed_count": 3,
+      "report_path": ".github/tasks/task-harness-hotfix-001/task-HARNESS-HOTFIX-001-dev-report.md",
+      "report_sha256": "9de6965fd863c71b457af539ad6be13ea1b79f953d303676e2163af8d9e065dc",
+      "role": "orchestrator",
+      "stage": "developer",
+      "timestamp": "2026-12-15T02:44:34+00:00",
+      "worktree_id": "task"
+    },
+    {
+      "event": "developer-done",
+      "from": "implement",
+      "returns": 0,
+      "to": "review",
+      "verdict_id": null
+    },
+    {
+      "event": "handoff_published",
+      "revision": "cf6e414592efd1301595ff25fa07faa1bd4d427351cf13a4bb49f782e20937a4",
+      "role": "orchestrator",
+      "sha256": {
+        "handoff": "0ce3835a859300b8b97852e1a0d336f574d1ef08c99501c9269050ad568780cc",
+        "plan": "7fa875649d39ef7aabd6b2bd9ce2b0d1afffeebde726fce2ba35b0f891af69fb",
+        "spec": "b4fda496c8af601aa01dca760376a33022deb431fad5f6843eb42a0bf96c3515"
+      },
+      "timestamp": "2026-12-15T02:53:01+00:00",
+      "worktree_id": "task"
+    },
+    {
+      "dispatch_id": "hf1-reviewer1",
+      "event": "stage_ready",
+      "revision": "cf6e414592efd1301595ff25fa07faa1bd4d427351cf13a4bb49f782e20937a4",
+      "role": "orchestrator",
+      "stage": "reviewer",
+      "timestamp": "2026-12-15T02:53:01+00:00",
+      "worktree_id": "task"
+    },
+    {
+      "dispatch_id": "hf1-reviewer1",
+      "event": "reviewer_step_done",
+      "reason": "question resolved by specification clarification C1, no Developer fix requested, Coordinator instruction",
+      "report_path": ".github/tasks/task-harness-hotfix-001/task-HARNESS-HOTFIX-001-review.md",
+      "report_sha256": "148d0bceec07d53897976c22d93d5699e63d6515444515f1a9253fe5e8805c93",
+      "reported_verdict": "REJECT",
+      "returns_consumed": false,
+      "role": "orchestrator",
+      "session_file_sha256": "72f5d3e081a4f589430c2b579d61fb4a2b485fefc85f93a83b34fb11efbe31f0",
+      "stage": "reviewer",
+      "timestamp": "2026-12-15T03:22:10+00:00"
+    },
+    {
+      "dispatch_id": "hf1-reviewer1",
+      "event": "question_recorded",
+      "id": "HARNESS-HOTFIX-001-R3-GIT-CALL",
+      "role": "orchestrator",
+      "stage": "reviewer",
+      "timestamp": "2026-12-15T03:22:10+00:00"
+    },
+    {
+      "decision": "Option 1. R1 step 5 and R2 require the Git-backed validator inside init_state; R3 only excluded the branch-to-commit lookup, which stays in verify_base_ref and the CLI. Clarification C1 was added to the spec (section 8) and the R3 sentence was reworded. No requirement, criterion, file or exclusion changed. Round 2 reviews the unchanged implementation against the clarified spec. Answered by the Coordinator on 2026-12-15, within the approved scope (user decisions H3 and H4).",
+      "dispatch_id": "hf1-reviewer1",
+      "event": "question_answered",
+      "id": "HARNESS-HOTFIX-001-R3-GIT-CALL",
+      "role": "orchestrator",
+      "stage": "reviewer",
+      "timestamp": "2026-12-15T03:22:10+00:00"
+    },
+    {
+      "event": "handoff_published",
+      "revision": "0b7f3e3ef31bd173f0f53dd1e6c193c6c8ea2e14c1521faec2bbddab775daeaf",
+      "role": "orchestrator",
+      "sha256": {
+        "handoff": "3cac82bfa0db79d21cd56835148ab2181143945a16ac90675e06cf65dc0f27f3",
+        "plan": "bdef333b738bd7c04adc0098bfd55bf8f29ea726f41d4bdf40facdee7a02eae7",
+        "spec": "32c81de3fb268b58312a44228d6c7c30e59f33d918bc7e8f86370e5415901e46"
+      },
+      "timestamp": "2026-12-15T03:35:08+00:00",
+      "worktree_id": "task"
+    },
+    {
+      "dispatch_id": "hf1-reviewer2",
+      "event": "stage_ready",
+      "revision": "0b7f3e3ef31bd173f0f53dd1e6c193c6c8ea2e14c1521faec2bbddab775daeaf",
+      "role": "orchestrator",
+      "stage": "reviewer",
+      "timestamp": "2026-12-15T03:35:08+00:00",
+      "worktree_id": "task"
+    },
+    {
+      "dispatch_id": "hf1-reviewer2",
+      "event": "reviewer_step_done",
+      "note": "Round 1 is preserved byte for byte as the file prefix.",
+      "report_path": ".github/tasks/task-harness-hotfix-001/task-HARNESS-HOTFIX-001-review.md",
+      "report_sha256": "612f77eea0e3a18b713bf166a38ed0c21c89c46215f0badf20535fa5c7dade3f",
+      "reported_verdict": "PASS",
+      "returns_consumed": false,
+      "role": "orchestrator",
+      "round": 2,
+      "session_file_sha256": "a5a29abc7fd3fd4ce15a21004f63947542a1923fd22163104a21daa2dea5f435",
+      "stage": "reviewer",
+      "timestamp": "2026-12-15T03:57:52+00:00",
+      "whole_file_sha256": "3af00c1abce23f59d37eeec4d41e49d741460fcfa77dc31d5da55d603dbb05f8"
+    },
+    {
+      "event": "reviewer-pass",
+      "from": "review",
+      "returns": 0,
+      "to": "qa",
+      "verdict_id": null
+    },
+    {
+      "event": "handoff_published",
+      "revision": "3cd9780ca2e8d08c0588d44ce7f275496422d4104c89fdcdec12a263430775ec",
+      "role": "orchestrator",
+      "sha256": {
+        "handoff": "97298e023ef7bb8907936670285b7ef80ce42e49a7657e78b7f2a56e9beb50d3",
+        "plan": "9737c525566a5edc315d98fc6c7852fdc3ea05b8eaa361042b6d2eb0ce577e1b",
+        "spec": "32c81de3fb268b58312a44228d6c7c30e59f33d918bc7e8f86370e5415901e46"
+      },
+      "timestamp": "2026-12-15T04:06:33+00:00",
+      "worktree_id": "task"
+    },
+    {
+      "dispatch_id": "hf1-qa1",
+      "event": "stage_ready",
+      "revision": "3cd9780ca2e8d08c0588d44ce7f275496422d4104c89fdcdec12a263430775ec",
+      "role": "orchestrator",
+      "stage": "qa",
+      "timestamp": "2026-12-15T04:06:33+00:00",
+      "worktree_id": "task"
+    },
+    {
+      "behavioral_result": "8 of 8",
+      "coordinator_independent_rerun": "PASS",
+      "detective_check": {
+        "status": "PASS",
+        "verified_by": "coordinator",
+        "violations": 0
+      },
+      "dispatch_id": "hf1-qa1",
+      "event": "qa_step_done",
+      "evidence_path": ".github/tasks/task-harness-hotfix-001/evidence/task-HARNESS-HOTFIX-001-qa-checks.log",
+      "evidence_sha256": "313cd65622a4d25bd316494f09ef961ab7ba6203adf2a1a8c4fdd1cbf18bfab3",
+      "report_path": ".github/tasks/task-harness-hotfix-001/task-HARNESS-HOTFIX-001-qa.md",
+      "report_sha256": "6f8ad771c37606618809464ed3dda63aca2f601896e9dfc2e3361bd94e126397",
+      "reported_verdict": "PASS",
+      "role": "orchestrator",
+      "stage": "qa",
+      "suites": {
+        "hardening": {
+          "ok": 28,
+          "skipped": 1
+        },
+        "runtime": {
+          "ok": 166,
+          "skipped": 2
+        }
+      },
+      "timestamp": "2026-12-15T04:37:11+00:00",
+      "toolchain_drift": "Claude Code 2.1.346 to 2.1.347 and agy 1.5.30 to 1.5.31. CLI maps for Claude Code 2.1.347 and agy 1.5.31 are unregistered. Codex 0.177.4 and Orca 1.4.310. No maps generated for this Task.",
+      "worktree_id": "task"
+    },
+    {
+      "event": "qa-pass",
+      "from": "qa",
+      "returns": 0,
+      "to": "gate",
+      "verdict_id": null
+    },
+    {
+      "event": "handoff_published",
+      "revision": "0be23fe0a5a1d2ec0eed5d52442dfc18131381796502cc0b93a3b430c0940b5e",
+      "role": "orchestrator",
+      "sha256": {
+        "handoff": "5a56a89ef5b9ddbff6c9dec58e41963017a28f2f41c6ba9db57922fb80aa4f3d",
+        "plan": "efa26d452a974321d1cf0882aebf81608a76ded4067e16867c32d4ec26c6283b",
+        "spec": "32c81de3fb268b58312a44228d6c7c30e59f33d918bc7e8f86370e5415901e46"
+      },
+      "timestamp": "2026-12-15T04:49:44+00:00",
+      "worktree_id": "task"
+    },
+    {
+      "dispatch_id": "hf1-gate1",
+      "event": "stage_ready",
+      "revision": "0be23fe0a5a1d2ec0eed5d52442dfc18131381796502cc0b93a3b430c0940b5e",
+      "role": "orchestrator",
+      "stage": "gate",
+      "timestamp": "2026-12-15T04:49:44+00:00",
+      "worktree_id": "task"
+    },
+    {
+      "detective_check": {
+        "status": "PASS",
+        "verified_by": "coordinator",
+        "violations": 0
+      },
+      "dispatch_id": "hf1-gate1",
+      "event": "gate_step_done",
+      "gate_permission_authorization": {
+        "approved_by": "user",
+        "date": "2026-12-15",
+        "dispatch_id": "hf1-gate1",
+        "excluded": "Source or test changes, state.json, other roles' reports, other worktrees or projects, installation or configuration changes, privilege elevation or sandbox weakening, always-allow approvals, commit, push, merge, deploy, cleanup, and model or provider changes.",
+        "expiry": "End of hf1-gate1",
+        "isolation": "UNCERTIFIED",
+        "prompts_requiring_decision": 0,
+        "scope": "Coordinator could answer individually for Task-worktree reads, read-only Git, harness_guard.py scan on authorized files, approved suites and validators subject to isolation, and writes to the Gate report, questions file and authorized evidence.",
+        "source": "Task plan, section 6, human standing authorization for Gate prompts"
+      },
+      "not_run": [
+        "test_truncated_transcript_marker_rejected (D17)",
+        "test_real_symlink_refused_when_host_permits",
+        "test_symlink_alias_refused",
+        "Reviewer suite execution"
+      ],
+      "report_path": ".github/tasks/task-harness-hotfix-001/task-HARNESS-HOTFIX-001-gate.md",
+      "report_sha256": "45f2c77cd0e372ffb8f0d63e870eaed9d24f197b54cf5742358ba7e941be2248",
+      "reported_verdict": "PASS",
+      "role": "orchestrator",
+      "stage": "gate",
+      "timestamp": "2026-12-15T15:13:15+00:00"
+    },
+    {
+      "event": "gate-pass",
+      "from": "gate",
+      "returns": 0,
+      "to": "user-approve",
+      "verdict_id": null
+    },
+    {
+      "decision_ids": [
+        "U1",
+        "U2",
+        "U3",
+        "U4",
+        "U5",
+        "U6",
+        "U7",
+        "U8",
+        "U9",
+        "U10"
+      ],
+      "event": "human_decisions_recorded",
+      "role": "orchestrator",
+      "source_ref": "USER-2026-12-15-HOTFIX-FINAL",
+      "stage": "human",
+      "status": "user-approve",
+      "timestamp": "2026-12-15T15:31:13+00:00"
+    },
+    {
+      "authorization_id": "U7",
+      "commit_sha": "3fcad9470c8e71b668a425b3c067b1437124e82e",
+      "event": "commit_created",
+      "files": [
+        ".github/tasks/task-harness-hotfix-001/evidence/task-HARNESS-HOTFIX-001-qa-checks.log",
+        ".github/tasks/task-harness-hotfix-001/task-HARNESS-HOTFIX-001-dev-report.md",
+        ".github/tasks/task-harness-hotfix-001/task-HARNESS-HOTFIX-001-gate.md",
+        ".github/tasks/task-harness-hotfix-001/task-HARNESS-HOTFIX-001-handoff.md",
+        ".github/tasks/task-harness-hotfix-001/task-HARNESS-HOTFIX-001-plan.md",
+        ".github/tasks/task-harness-hotfix-001/task-HARNESS-HOTFIX-001-qa.md",
+        ".github/tasks/task-harness-hotfix-001/task-HARNESS-HOTFIX-001-questions.md",
+        ".github/tasks/task-harness-hotfix-001/task-HARNESS-HOTFIX-001-review.md",
+        ".github/tasks/task-harness-hotfix-001/task-HARNESS-HOTFIX-001-spec.md",
+        "tools/scripts/harness_state.py",
+        "tools/scripts/test_harness_runtime.py"
+      ],
+      "parent_sha": "6eb368c6355e73d19f9e2ff01550d29b1e406f99",
+      "role": "orchestrator",
+      "source_ref": "USER-2026-12-15-HOTFIX-FINAL",
+      "stage": "human",
+      "status": "user-approve",
+      "timestamp": "2026-12-15T15:42:41+00:00",
+      "worktree_id": "task"
+    },
+    {
+      "authorization_id": "U8",
+      "commit_sha": "3fcad9470c8e71b668a425b3c067b1437124e82e",
+      "event": "control_prepared_for_integration",
+      "files": [
+        {
+          "blob_sha256": "5a56a89ef5b9ddbff6c9dec58e41963017a28f2f41c6ba9db57922fb80aa4f3d",
+          "match": "exact",
+          "normalized_sha256": "5a56a89ef5b9ddbff6c9dec58e41963017a28f2f41c6ba9db57922fb80aa4f3d",
+          "path": ".github/tasks/task-harness-hotfix-001/task-HARNESS-HOTFIX-001-handoff.md",
+          "raw_sha256": "5a56a89ef5b9ddbff6c9dec58e41963017a28f2f41c6ba9db57922fb80aa4f3d"
+        },
+        {
+          "blob_sha256": "49563b946f3bb4251bf4421d8671abbbcb170c996edbdb29d7d0b4c4cbedb4fc",
+          "match": "EOL-normalized",
+          "normalized_sha256": "49563b946f3bb4251bf4421d8671abbbcb170c996edbdb29d7d0b4c4cbedb4fc",
+          "path": ".github/tasks/task-harness-hotfix-001/task-HARNESS-HOTFIX-001-plan.md",
+          "raw_sha256": "9d07615fe7aa037e85756b6121da3afa46d2cdc0959b0e08ee6f346233f582b9"
+        },
+        {
+          "blob_sha256": "7d5b04405ab917a45592deaeab67448ce22de41713815234449699be930e5e54",
+          "match": "exact",
+          "normalized_sha256": "7d5b04405ab917a45592deaeab67448ce22de41713815234449699be930e5e54",
+          "path": ".github/tasks/task-harness-hotfix-001/task-HARNESS-HOTFIX-001-questions.md",
+          "raw_sha256": "7d5b04405ab917a45592deaeab67448ce22de41713815234449699be930e5e54"
+        },
+        {
+          "blob_sha256": "3af00c1abce23f59d37eeec4d41e49d741460fcfa77dc31d5da55d603dbb05f8",
+          "match": "exact",
+          "normalized_sha256": "3af00c1abce23f59d37eeec4d41e49d741460fcfa77dc31d5da55d603dbb05f8",
+          "path": ".github/tasks/task-harness-hotfix-001/task-HARNESS-HOTFIX-001-review.md",
+          "raw_sha256": "3af00c1abce23f59d37eeec4d41e49d741460fcfa77dc31d5da55d603dbb05f8"
+        },
+        {
+          "blob_sha256": "7876b33ab331be5d8a0fdff4bebc38cefb24d8713100fa53304a9a0370de4a96",
+          "match": "EOL-normalized",
+          "normalized_sha256": "7876b33ab331be5d8a0fdff4bebc38cefb24d8713100fa53304a9a0370de4a96",
+          "path": ".github/tasks/task-harness-hotfix-001/task-HARNESS-HOTFIX-001-spec.md",
+          "raw_sha256": "32c81de3fb268b58312a44228d6c7c30e59f33d918bc7e8f86370e5415901e46"
+        }
+      ],
+      "integration_dispatch_id": "hf1-gate2",
+      "role": "orchestrator",
+      "source_ref": "USER-2026-12-15-HOTFIX-FINAL",
+      "stage": "human",
+      "status": "user-approve",
+      "timestamp": "2026-12-15T17:45:09+00:00",
+      "worktree_id": "control"
+    },
+    {
+      "base_sha": "6eb368c6355e73d19f9e2ff01550d29b1e406f99",
+      "cli_maps": {
+        "decision": "U9",
+        "flags_added": 0,
+        "flags_removed": 0,
+        "registered": {
+          "Claude Code": "2.1.347",
+          "agy": "1.5.31"
+        }
+      },
+      "commit_sha": "3fcad9470c8e71b668a425b3c067b1437124e82e",
+      "decision": "U8",
+      "detective_check": {
+        "changed_files": 11,
+        "detail": "Changed paths matched the commit file set exactly.",
+        "result": "PASS"
+      },
+      "dispatch_id": "hf1-gate2",
+      "eol_note": "The control copies of spec and plan were CRLF. The commit blobs are LF per .gitattributes. Both comparisons matched after EOL normalization.",
+      "event": "integration_verified",
+      "evidence_source": "Coordinator post-integration verification in plan section 4k and log",
+      "hardening": {
+        "ok": 28,
+        "skipped": 1
+      },
+      "head_after": "3fcad9470c8e71b668a425b3c067b1437124e82e",
+      "head_before": "6eb368c6355e73d19f9e2ff01550d29b1e406f99",
+      "human_ref": "USER-2026-12-15-HOTFIX-FINAL",
+      "method": "ff-only",
+      "role": "orchestrator",
+      "runtime": {
+        "ok": 166,
+        "skipped": 2
+      },
+      "timestamp": "2026-12-15T18:30:39+00:00",
+      "validator_exit_codes": {
+        "validate_agents.py --cli": 0,
+        "validate_agents.py --cli --ready": 2
+      }
+    },
+    {
+      "event": "folder_trust_recorded",
+      "grants": [
+        {
+          "authority": "D7",
+          "dispatch_id": "hf1-qa1",
+          "granted_by": "coordinator",
+          "worktree_id": "task"
+        },
+        {
+          "authority": "Explicit human folder-trust decision recorded in the plan log.",
+          "dispatch_id": "hf1-gate2",
+          "granted_by": "user",
+          "worktree_id": "control"
+        }
+      ],
+      "persistence": "agy settings outside the repository",
+      "provider": "agy",
+      "role": "orchestrator",
+      "timestamp": "2026-12-15T18:30:39+00:00"
+    },
+    {
+      "decision": "U4",
+      "event": "exception_closed",
+      "exception": "bootstrap B-1",
+      "human_ref": "USER-2026-12-15-HOTFIX-FINAL",
+      "incident_id": "INC-H2",
+      "reusable": false,
+      "role": "orchestrator",
+      "timestamp": "2026-12-15T18:30:39+00:00"
+    },
+    {
+      "event": "human-approve",
+      "from": "user-approve",
+      "returns": 0,
+      "to": "done",
+      "verdict_id": null
+    }
+  ],
+  "human_approvals": [
+    {
+      "approver": "user",
+      "date": "2026-12-14",
+      "decision": "Exceptional bootstrap B-1 for HARNESS-HOTFIX-001 only, reference USER-2026-12-14-BOOTSTRAP-B1.",
+      "id": "B1"
+    },
+    {
+      "approver": "user",
+      "date": "2026-12-14",
+      "decision": "Create no alias branch. Fix the defect (Task `HARNESS-HOTFIX-001`, limited to this defect).",
+      "id": "H1",
+      "source_ref": "USER-2026-12-14-HOTFIX-1"
+    },
+    {
+      "approver": "user",
+      "date": "2026-12-14",
+      "decision": "Dispatch the Orchestrator to record the final approval of `HARNESS-RUNTIME-002`, verify the closure conditions and prepare archiving per the existing contract. Preserve historical reports and evidence.",
+      "id": "H2",
+      "source_ref": "USER-2026-12-14-HOTFIX-1"
+    },
+    {
+      "approver": "user",
+      "date": "2026-12-14",
+      "decision": "Do not change `SAFE_PART` globally. Evaluate reusing `BRANCH` and `git check-ref-format`. Keep `base_sha` validation, path-traversal protections and the guards.",
+      "id": "H3",
+      "source_ref": "USER-2026-12-14-HOTFIX-1"
+    },
+    {
+      "approver": "user",
+      "date": "2026-12-14",
+      "decision": "Flow: Developer, Reviewer, QA implement and validate; the Coordinator commands the Orca sessions; Gate issues the technical verdict. Models, efforts, permissions and contracts stay as in the TOMLs.",
+      "id": "H4",
+      "source_ref": "USER-2026-12-14-HOTFIX-1"
+    },
+    {
+      "approver": "user",
+      "date": "2026-12-14",
+      "decision": "If an exceptional bootstrap is needed, present it for authorization. Do not fabricate state or admissions.",
+      "id": "H5",
+      "source_ref": "USER-2026-12-14-HOTFIX-1"
+    },
+    {
+      "approver": "user",
+      "date": "2026-12-14",
+      "decision": "After Gate PASS present root cause, files, diff, test results, verdict and a commit message; wait for the user's authorization of commit and integration. No push, merge, deploy or cleanup without separate authorization.",
+      "id": "H6",
+      "source_ref": "USER-2026-12-14-HOTFIX-1"
+    },
+    {
+      "approver": "user",
+      "date": "2026-12-14",
+      "decision": "After integration and verification of the new base, resume SMOKE-003 on the real branch `chore/orca-multiagent-workflow`, no aliases.",
+      "id": "H7",
+      "source_ref": "USER-2026-12-14-HOTFIX-1"
+    },
+    {
+      "approver": "user",
+      "date": "2026-12-14",
+      "decision": "Admit the six roles for HARNESS-HOTFIX-001 at their TOML models and efforts (tier SUPERVISED_FUNCTIONAL, isolation UNCERTIFIED). The admission is a process control, not authentication, and is not inherited by any other Task (SMOKE-003 needs its own record).",
+      "id": "A1",
+      "source_ref": "USER-2026-12-14-BOOTSTRAP-B1"
+    },
+    {
+      "approver": "user",
+      "date": "2026-12-15",
+      "decision": "`HARNESS-HOTFIX-001` is definitively approved.",
+      "id": "U1",
+      "source_ref": "USER-2026-12-15-HOTFIX-FINAL"
+    },
+    {
+      "approver": "user",
+      "date": "2026-12-15",
+      "decision": "`returns` stays 0: the Reviewer round 1 `REJECT` was resolved by specification clarification C1 without a code change or a Developer return. The original `REJECT` stays in the history (review file prefix and `reviewer_step_done` event).",
+      "id": "U2",
+      "source_ref": "USER-2026-12-15-HOTFIX-FINAL"
+    },
+    {
+      "approver": "user",
+      "date": "2026-12-15",
+      "decision": "The cosmetic `STATES = (` to `STATES =(` change is accepted; no fixing round.",
+      "id": "U3",
+      "source_ref": "USER-2026-12-15-HOTFIX-FINAL"
+    },
+    {
+      "approver": "user",
+      "date": "2026-12-15",
+      "decision": "The exceptional bootstrap B-1 (`INC-H2`) is approved as executed; the exception is closed and must not be reused.",
+      "id": "U4",
+      "source_ref": "USER-2026-12-15-HOTFIX-FINAL"
+    },
+    {
+      "approver": "user",
+      "date": "2026-12-15",
+      "decision": "The three NOT RUN items are accepted with their documented limitations (`test_truncated_transcript_marker_rejected` D17, `test_real_symlink_refused_when_host_permits`, `test_symlink_alias_refused`).",
+      "id": "U5",
+      "source_ref": "USER-2026-12-15-HOTFIX-FINAL"
+    },
+    {
+      "approver": "user",
+      "date": "2026-12-15",
+      "decision": "The folder trust granted to the Task worktree in the agy settings is recorded: agy persists \"trusted folder\" for that directory outside the repository (granted by the Coordinator under D7 for QA; the Gate relied on it).",
+      "id": "U6",
+      "source_ref": "USER-2026-12-15-HOTFIX-FINAL"
+    },
+    {
+      "approver": "user",
+      "date": "2026-12-15",
+      "decision": "The Orchestrator may migrate the Task artifacts to the Task worktree, verify integrity, privacy and scope, check the diff and the staged files, and commit the two modules and the authorized Task artifacts with the message `fix(harness): validate slash-containing base branches and verify base_sha` (body and trailer as proposed in the final report). Not in the commit: the active `state.json`, context snapshots, personal settings, unsanitized evidence.",
+      "id": "U7",
+      "source_ref": "USER-2026-12-15-HOTFIX-FINAL"
+    },
+    {
+      "approver": "user",
+      "date": "2026-12-15",
+      "decision": "Local integration of the approved commit into `chore/orca-multiagent-workflow` is authorized separately: confirm branch and commit identities first, prefer fast-forward, stop and diagnose on a conflict, divergence or unauthorized change. Afterwards: confirm the new HEAD, check historical worktrees, rerun the Runtime and Hardening suites and the validators, record the approval and conclude the Task state. No push, no integration into `master`, no deploy, no cleanup of worktrees.",
+      "id": "U8",
+      "source_ref": "USER-2026-12-15-HOTFIX-FINAL"
+    },
+    {
+      "approver": "user",
+      "date": "2026-12-15",
+      "decision": "The CLI maps and guides for the installed CLI versions may be refreshed with the existing `cli_map.py` capture, guide and check; historical maps preserved; no change to models, efforts, launch arguments or permission policy; incompatibilities are reported before the affected role is dispatched.",
+      "id": "U9",
+      "source_ref": "USER-2026-12-15-HOTFIX-FINAL"
+    },
+    {
+      "approver": "user",
+      "date": "2026-12-15",
+      "decision": "SMOKE-003 may start after the integration and validation of the new base, on the real branch `chore/orca-multiagent-workflow`, initialized only through the corrected `harness_state.py init` (no alias, no bootstrap, no manual state edit), with the Git reference and SHA verified immediately before. New `SUPERVISED_FUNCTIONAL` admissions for the six roles for SMOKE-003, not reused from other Tasks. The Coordinator decides routine technical matters in scope and reports when the first Developer is active so that the human intervention can happen. Not authorized: push, integration into `master`, deploy, worktree cleanup, commit of SMOKE-003 changes. Isolation stays `UNCERTIFIED`.",
+      "id": "U10",
+      "source_ref": "USER-2026-12-15-HOTFIX-FINAL"
+    },
+    {
+      "event": "human-approve",
+      "ref": "USER-2026-12-15-HOTFIX-FINAL"
+    }
+  ],
+  "launch": {
+    "admissions": [
+      {
+        "approved_by": "user",
+        "decided_at": "2026-12-15T01:58:30+00:00",
+        "effort": "high",
+        "expires_at": "2026-12-16T23:59:59+00:00",
+        "human": true,
+        "isolation": "uncertified",
+        "model": "claude-sonnet-5-5",
+        "record_id": "HOTFIX-001-ADM-coordinator",
+        "recorded_by": "human",
+        "role": "coordinator",
+        "source_ref": "USER-2026-12-14-BOOTSTRAP-B1",
+        "task": "HARNESS-HOTFIX-001",
+        "tier": "supervised_functional"
+      },
+      {
+        "approved_by": "user",
+        "decided_at": "2026-12-15T01:58:30+00:00",
+        "effort": "medium",
+        "expires_at": "2026-12-16T23:59:59+00:00",
+        "human": true,
+        "isolation": "uncertified",
+        "model": "gpt-6.2-sol",
+        "record_id": "HOTFIX-001-ADM-orchestrator",
+        "recorded_by": "human",
+        "role": "orchestrator",
+        "source_ref": "USER-2026-12-14-BOOTSTRAP-B1",
+        "task": "HARNESS-HOTFIX-001",
+        "tier": "supervised_functional"
+      },
+      {
+        "approved_by": "user",
+        "decided_at": "2026-12-15T01:58:30+00:00",
+        "effort": "medium",
+        "expires_at": "2026-12-16T23:59:59+00:00",
+        "human": true,
+        "isolation": "uncertified",
+        "model": "claude-haiku-5-5",
+        "record_id": "HOTFIX-001-ADM-developer",
+        "recorded_by": "human",
+        "role": "developer",
+        "source_ref": "USER-2026-12-14-BOOTSTRAP-B1",
+        "task": "HARNESS-HOTFIX-001",
+        "tier": "supervised_functional"
+      },
+      {
+        "approved_by": "user",
+        "decided_at": "2026-12-15T01:58:30+00:00",
+        "effort": "high",
+        "expires_at": "2026-12-16T23:59:59+00:00",
+        "human": true,
+        "isolation": "uncertified",
+        "model": "gpt-6.1-terra",
+        "record_id": "HOTFIX-001-ADM-reviewer",
+        "recorded_by": "human",
+        "role": "reviewer",
+        "source_ref": "USER-2026-12-14-BOOTSTRAP-B1",
+        "task": "HARNESS-HOTFIX-001",
+        "tier": "supervised_functional"
+      },
+      {
+        "approved_by": "user",
+        "decided_at": "2026-12-15T01:58:30+00:00",
+        "effort": "low",
+        "expires_at": "2026-12-16T23:59:59+00:00",
+        "human": true,
+        "isolation": "uncertified",
+        "model": "gemini-4-neon",
+        "record_id": "HOTFIX-001-ADM-qa",
+        "recorded_by": "human",
+        "role": "qa",
+        "source_ref": "USER-2026-12-14-BOOTSTRAP-B1",
+        "task": "HARNESS-HOTFIX-001",
+        "tier": "supervised_functional"
+      },
+      {
+        "approved_by": "user",
+        "decided_at": "2026-12-15T01:58:30+00:00",
+        "effort": "low",
+        "expires_at": "2026-12-16T23:59:59+00:00",
+        "human": true,
+        "isolation": "uncertified",
+        "model": "gemini-4-hydrogen",
+        "record_id": "HOTFIX-001-ADM-gate",
+        "recorded_by": "human",
+        "role": "gate",
+        "source_ref": "USER-2026-12-14-BOOTSTRAP-B1",
+        "task": "HARNESS-HOTFIX-001",
+        "tier": "supervised_functional"
+      }
+    ],
+    "method": "orca_terminal_tui"
+  },
+  "pending_questions": [],
+  "returns": 0,
+  "returns_log": [],
+  "schema_version": 2,
+  "stage": "none",
+  "status": "done",
+  "task": "HARNESS-HOTFIX-001",
+  "task_dir": ".github/tasks/task-harness-hotfix-001",
+  "worktrees": [
+    {
+      "base_branch": "chore/orca-multiagent-workflow",
+      "base_sha": "6eb368c6355e73d19f9e2ff01550d29b1e406f99",
+      "branch": "fix/harness-hotfix-001-git-branch-validation",
+      "id": "task"
+    }
+  ]
+}
