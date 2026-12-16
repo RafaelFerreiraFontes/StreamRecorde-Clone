@@ -89,6 +89,13 @@ not new application-suite executions performed by the documentation consolidatio
 Automated smoke/restart checks do not replace human Docker User Stability Testing,
 which remains pending in the matrix above; synthetic media does not prove playable MP4.
 
+## Harness Status
+
+The Orca Method A workflow Harness finished its development and Smoke Test cycle (human decision
+`USER-2026-12-15-SMOKE003-FINAL`). Tier `SUPERVISED_FUNCTIONAL`, isolation `UNCERTIFIED`; operationally ready to
+start Wave 06 with supervision. Wave 06 has not started. Details, operational rules and the accepted maintenance
+backlog are in [docs/harness/closure.md](docs/harness/closure.md).
+
 ## Current Milestone
 
 Wave 05.5 (User Authentication & Ownership) is officially complete and accepted for
@@ -234,3 +241,5 @@ Optional hosted operation with ownership, authentication, invite limits, deploym
 2026-10-23: Wave 05.5 completed and human-approved on branch wave-05.5-user-authentication-ownership. All tasks (01–07, including 05.5) are done. Authenticated startup capability is available via explicit opt-in with fail-closed prerequisite validation. Merge into master, deployment, and personal installation activation remain unperformed. See the summary above.
 
 2026-10-21: Wave 05 completed and merged into master via PR #2 with Compose volume driver hardening incorporated. All automated suites (API, Worker unittest/pytest, Frontend, PostgreSQL foundation) and live Docker integration smoke tests (Scenarios A and B) passed. Relational persistence remains opt-in and JSON mode remains default.
+
+2026-12-15: Harness development cycle closed (Orca Method A, SMOKE-003 approved, tier SUPERVISED_FUNCTIONAL, isolation UNCERTIFIED); see docs/harness/closure.md.
