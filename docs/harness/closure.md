@@ -53,6 +53,9 @@ None of these items blocks supervised use of the Harness in Wave 06.
   that report or `.github/tasks/evidence/task-HARNESS-HARDENING-cli.json` without breaking a compatibility test. The
   smallest fix is to retarget those two assertions to the new location in the same change that moves the files. It
   needs a Developer-scoped change and a human decision; it is not applied here.
+  Later decision (2026-12-16): the user deleted the two HARNESS-HARDENING files in commit `ed18108`; they are not
+  restored. `test_historical_flat_files_stay_in_place` was replaced by a test that uses hermetic fixtures only, so the
+  compatibility contract no longer depends on those files (HARNESS-INTEGRATION-001).
 
 ## Known incidents of the cycle
 

@@ -879,9 +879,27 @@ class Layout(Fixture):
                     self.assertFalse(entry.startswith(".github/tasks/task-{task}-"))
                     self.assertFalse(entry.startswith(".github/tasks/evidence/"))
 
-    def test_historical_flat_files_stay_in_place(self):
-        self.assertTrue((ROOT / ".github/tasks/task-HARNESS-HARDENING-dev-report.json").is_file())
-        self.assertFalse((ROOT / ".github/tasks/task-harness-hardening").exists())
+    def test_legacy_flat_fixture_is_read_unchanged_and_task_layout_is_writable(self):
+        # Hermetic: the legacy artifact is a fixture under self.root; no historical file is read.
+        task = "TEST-1"
+        legacy = ".github/tasks/task-TEST-1-dev-report.md"
+        payload = b"legacy fixture report\n"
+        self.put(legacy, payload.decode("utf-8"))
+        # A1: a legacy flat artifact is read through the legacy layout with its bytes and SHA-256 intact.
+        self.assertEqual(guard.handoff_inputs(self.root, task, [legacy], layout="legacy"),
+                         [{"path": legacy, "sha256": guard.digest(payload)}])
+        self.assertEqual((self.root / legacy).read_bytes(), payload)
+        # A2: a legacy flat destination is refused for writing.
+        with self.assertRaisesRegex(guard.Blocked, "LEGACY_READ_ONLY"):
+            guard.assert_task_write(legacy)
+        # A4: a legacy-only Task never gets a task-<id> directory from tooling.
+        self.assertFalse((self.root / guard.task_dir(task)).exists())
+        # A3: new artifacts of the same Task resolve to the Task-directory layout and are accepted.
+        new = guard.artifact(task, "dev-report", layout="task")
+        self.assertEqual(new, ".github/tasks/task-test-1/task-TEST-1-dev-report.md")
+        guard.assert_task_write(new)
+        self.put(new, "new fixture report\n")
+        self.assertEqual(guard.handoff_inputs(self.root, task, [new], layout="task")[0]["path"], new)
 
     def test_traversal_rejected_inside_task_directory(self):
         for value in (".github/tasks/task-test-1/../../x", "task-test-1/../x"):

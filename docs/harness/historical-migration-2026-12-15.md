@@ -47,3 +47,12 @@ task can retarget those two assertions to the new location.
 - `.github/tasks/task-harness-hotfix-001.zip`, `.github/tasks/task-harness-runtime-002.zip`,
   and `.github/tasks/task-smoke-003.zip`.
 - Every Wave folder.
+
+## Later decision (2026-12-16)
+
+The historical statements above are preserved unedited. Since this decision, the user has deleted the two
+HARNESS-HARDENING files listed under "Deferred HARNESS-HARDENING files" in commit `ed18108`. They are not restored.
+`test_historical_flat_files_stay_in_place` no longer requires either file. The test was replaced under
+HARNESS-INTEGRATION-001 by a hermetic fixture test: it reads a fixture legacy artifact with unchanged bytes and
+SHA-256, refuses writes to legacy flat destinations (`LEGACY_READ_ONLY`), resolves new artifacts of the same Task to
+the Task-directory layout, and creates no `task-<id>` directory for a legacy-only Task.

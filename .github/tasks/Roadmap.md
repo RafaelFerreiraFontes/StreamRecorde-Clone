@@ -115,7 +115,7 @@ Layout rule (user instruction, 2026-12-08):
 2. **Wave subtasks** of a Wave or larger Task live in their own folder under the parent: `.github/tasks/wave-NN/NN-slug/`.
 3. **Global control files** stay in `.github/tasks/`: `Roadmap.md`, `Orca-preflight.md`, `state.json`, `state.template.json`. The state file remains the single authoritative copy.
 4. File names keep the `task-<ID>-<kind>.md` spelling so a file is self-identifying when copied.
-5. **Historical flat files** (Waves 01–05.5, SMOKE-001, HARNESS-RUNTIME-001, HARNESS-HARDENING) are not moved or rewritten. Tooling reads them as legacy and never writes them.
+5. **Historical flat files** (Waves 01–05.5, SMOKE-001, HARNESS-RUNTIME-001, HARNESS-HARDENING) are not moved or rewritten. Tooling reads them as legacy and never writes them. A historical file the user deleted (such as the HARNESS-HARDENING reports removed in `ed18108`) is not restored, and tests that depended on it use hermetic fixtures.
 6. **Bootstrapping exception:** a Task's own spec and plan may stay flat until the guard supports the layout; the Orchestrator migrates them after Gate PASS. HARNESS-RUNTIME-002 step reports also use the flat path `.github/tasks/task-HARNESS-RUNTIME-002-dev-report.md` for this reason.
 
 | File                              | Location                                 | Owner / content                                                                                  |
