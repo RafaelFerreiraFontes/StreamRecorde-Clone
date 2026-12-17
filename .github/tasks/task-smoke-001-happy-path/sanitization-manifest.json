@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "task": "SMOKE-001-HAPPY-PATH",
+  "decision": "USER-2026-12-16-INTEGRATION-001 (H3)",
+  "statement": "The original files are preserved privately outside the repository and are not versioned. The sanitized files are not byte-identical to the originals and must not be presented as such.",
+  "substitution_policy": "Each file had exactly one absolute personal path. It was replaced by the literal relative directory name orca-smoke-001-happy-path. No other byte was changed. Substitution values are omitted.",
+  "files": [
+    {
+      "relative_path": ".github/tasks/task-smoke-001-happy-path/state.SMOKE-001-HAPPY-PATH.json",
+      "original_sha256": "e515b32be20210368a7aa0aaff434b1c061b2ea290d9f3c72ab717b0ab6d96bc",
+      "sanitized_sha256": "26a2c49e6ec16ae55287c0c15a1c508a82799679d6eeea24293c2f1ab3fc3edd",
+      "sanitized_size_bytes": 4262,
+      "substitution_category": "personal-path",
+      "substitution_count": 1,
+      "byte_identical": false
+    },
+    {
+      "relative_path": ".github/tasks/task-smoke-001-happy-path/task-SMOKE-001-HAPPY-PATH-handoff.md",
+      "original_sha256": "f4e94da096aa8befb25e1fe6cd2041fb1e99a3b0dc7488709dbf5ca96e60a53a",
+      "sanitized_sha256": "7b319e91d63af4ceae72b1d15de104305b2935eeca24eb9df5be17ce027e3c8a",
+      "sanitized_size_bytes": 3584,
+      "substitution_category": "personal-path",
+      "substitution_count": 1,
+      "byte_identical": false
+    },
+    {
+      "relative_path": ".github/tasks/task-smoke-001-happy-path/task-SMOKE-001-HAPPY-PATH-spec.md",
+      "original_sha256": "72f608466e52c48ad4499b333af5809a6a61e9b97229a946134c120fac9cd0f7",
+      "sanitized_sha256": "f841c77d03b01a399230cc67498b97d199ad97cb86e07bef3423c47783ab9cba",
+      "sanitized_size_bytes": 3156,
+      "substitution_category": "personal-path",
+      "substitution_count": 1,
+      "byte_identical": false
+    }
+  ]
+}

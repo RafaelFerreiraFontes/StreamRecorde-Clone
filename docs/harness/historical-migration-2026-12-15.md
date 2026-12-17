@@ -56,3 +56,12 @@ HARNESS-HARDENING files listed under "Deferred HARNESS-HARDENING files" in commi
 HARNESS-INTEGRATION-001 by a hermetic fixture test: it reads a fixture legacy artifact with unchanged bytes and
 SHA-256, refuses writes to legacy flat destinations (`LEGACY_READ_ONLY`), resolves new artifacts of the same Task to
 the Task-directory layout, and creates no `task-<id>` directory for a legacy-only Task.
+
+## Later decision (2026-12-16): SMOKE-001 sanitized artifacts
+
+The three SMOKE-001 artifacts listed above (state, handoff and spec) are published in sanitized form at their
+repository paths under `.github/tasks/task-smoke-001-happy-path/`. Each held one absolute personal path, which was
+replaced by the relative directory name `orca-smoke-001-happy-path`. No other byte was changed. The sanitized files
+are not byte-identical to the originals. Their original and sanitized SHA-256 values, the substitution category and
+count, and the byte-identity statement are recorded in `.github/tasks/task-smoke-001-happy-path/sanitization-manifest.json`.
+The originals are preserved privately outside the repository. Substitution values are not recorded in any artifact.

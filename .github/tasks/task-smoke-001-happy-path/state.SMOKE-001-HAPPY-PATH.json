@@ -1,0 +1,136 @@
+{
+  "schema_version": 1,
+  "task": "SMOKE-001-HAPPY-PATH",
+  "base_branch": "chore/orca-multiagent-workflow",
+  "base_sha": "56862e398dbee8fa30708d4458a89bc209a1d862",
+  "status": "done",
+  "stage": "closed",
+  "returns": 0,
+  "active_worker": null,
+  "worktrees": [
+    {
+      "branch": "test/orca-smoke-001-happy-path",
+      "path": "orca-smoke-001-happy-path"
+    }
+  ],
+  "pending_questions": [],
+  "human_approvals": [
+    {
+      "approver": "user",
+      "decision": "accept SMOKE-001-HAPPY-PATH as done",
+      "date": "2026-12-08"
+    }
+  ],
+  "events": [
+    {
+      "timestamp": "2026-12-08T03:33:49+00:00",
+      "role": "orchestrator",
+      "event": "worktree_created",
+      "detail": "Verified task branch and base SHA."
+    },
+    {
+      "timestamp": "2026-12-08T03:33:49+00:00",
+      "role": "orchestrator",
+      "event": "context_prepared",
+      "detail": "Moved and verified six harness files. Copied and verified spec, plan, and handoff."
+    },
+    {
+      "timestamp": "2026-12-08T03:33:49+00:00",
+      "role": "orchestrator",
+      "event": "stage_ready",
+      "status": "implement",
+      "stage": "developer",
+      "detail": "Developer handoff ready. No worker dispatched."
+    },
+    {
+      "timestamp": "2026-12-08T03:35:25+00:00",
+      "role": "developer",
+      "event": "developer_done",
+      "model": "claude-haiku-5-5",
+      "report": ".github/tasks/task-SMOKE-001-HAPPY-PATH-dev-report.md",
+      "detail": "Coordinator verified proof.txt is 14 bytes."
+    },
+    {
+      "timestamp": "2026-12-08T03:35:25+00:00",
+      "role": "orchestrator",
+      "event": "stage_ready",
+      "status": "review",
+      "stage": "reviewer",
+      "detail": "Developer report verified in the task worktree."
+    },
+    {
+      "timestamp": "2026-12-08T03:37:47+00:00",
+      "role": "reviewer",
+      "event": "reviewer_done",
+      "model": "gpt-6.1-terra",
+      "effort": "high",
+      "dispatch_id": "ctx_811d8046fc36",
+      "verdict": "PASS",
+      "findings": [],
+      "report": ".github/tasks/task-SMOKE-001-HAPPY-PATH-review.md",
+      "sha256": "abd8f455ed6975832d4f97dfc248dd40995692d2903397f8cc34de20f274ffc3",
+      "detail": "Reviewer report captured verbatim and SHA-256 verified."
+    },
+    {
+      "timestamp": "2026-12-08T03:37:47+00:00",
+      "role": "orchestrator",
+      "event": "stage_ready",
+      "status": "qa",
+      "stage": "qa",
+      "detail": "Reviewer report verified in the task worktree."
+    },
+    {
+      "timestamp": "2026-12-08T03:40:55+00:00",
+      "role": "qa",
+      "event": "qa_done",
+      "model": "gemini-4-neon",
+      "effort": "low",
+      "verdict": "PASS",
+      "findings": [],
+      "report": ".github/tasks/task-SMOKE-001-HAPPY-PATH-qa.md",
+      "evidence": ".github/tasks/evidence/task-SMOKE-001-HAPPY-PATH-qa-checks.log"
+    },
+    {
+      "timestamp": "2026-12-08T03:40:55+00:00",
+      "role": "orchestrator",
+      "event": "stage_ready",
+      "status": "qa",
+      "stage": "gate",
+      "detail": "QA report and evidence verified in the task worktree."
+    },
+    {
+      "timestamp": "2026-12-08T03:42:42+00:00",
+      "role": "gate",
+      "event": "gate_done",
+      "model": "gemini-4-hydrogen",
+      "effort": "low",
+      "verdict": "PASS / READY_FOR_COMMIT",
+      "report": ".github/tasks/task-SMOKE-001-HAPPY-PATH-gate.md",
+      "detail": "Technical verdict only."
+    },
+    {
+      "timestamp": "2026-12-08T03:42:42+00:00",
+      "role": "orchestrator",
+      "event": "awaiting_human",
+      "status": "user-approve",
+      "stage": "human",
+      "detail": "Awaiting explicit human approval."
+    },
+    {
+      "timestamp": "2026-12-08T23:11:59+00:00",
+      "role": "orchestrator",
+      "event": "human_acceptance",
+      "status": "done",
+      "stage": "closed",
+      "detail": "User accepted SMOKE-001-HAPPY-PATH as done on 2026-12-08. Acceptance only. No commit, merge, or cleanup authorized. Original state SHA-256 e6719709081c5323971cb9b9a0e30b0c0a572aec316d3c0bc60acbf74e2fabc2."
+    },
+    {
+      "timestamp": "2026-12-08T23:11:59+00:00",
+      "role": "orchestrator",
+      "event": "closed",
+      "status": "done",
+      "stage": "closed",
+      "detail": "SMOKE-001-HAPPY-PATH state archived after human acceptance."
+    }
+  ]
+}
