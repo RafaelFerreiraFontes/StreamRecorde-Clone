@@ -1,0 +1,114 @@
+# HARNESS-INTEGRATION-001 QA Evidence Log (dispatch int1-qa1)
+# Sanitized outputs only: counts, exit codes, hashes, relative paths. No absolute paths or removed values.
+
+=== CHECK 1: Runtime suite ===
+CMD: py -3.12 -B -m unittest discover -s tools/scripts -p test_harness_runtime.py
+OUT: Ran 166 tests in 18.198s
+OUT: OK (skipped=2)
+EXIT: 0
+
+=== CHECK 2: Replacement test alone ===
+CMD: py -3.12 -B -m unittest discover -s tools/scripts -p test_harness_runtime.py -k test_legacy_flat_fixture -v
+OUT: test_legacy_flat_fixture_is_read_unchanged_and_task_layout_is_writable (test_harness_runtime.Layout.test_legacy_flat_fixture_is_read_unchanged_and_task_layout_is_writable) ... ok
+OUT: Ran 1 test in 0.199s
+OUT: OK
+EXIT: 0
+
+=== CHECK 3: Hardening suite ===
+CMD: py -3.12 -B -m unittest discover -s tools/scripts -p test_harness_hardening.py
+OUT: Ran 28 tests in 0.600s
+OUT: OK (skipped=1)
+EXIT: 0
+
+=== CHECK 4: SMOKE-003 suite ===
+CMD: py -3.12 -B -m unittest discover -s experiments/smoke-003 -p test_normalizer.py
+OUT: Ran 48 tests in 0.002s
+OUT: OK
+EXIT: 0
+
+=== CHECK 5a: Validate agents (--cli) ===
+CMD: py -3.12 -B tools/scripts/validate_agents.py --cli
+OUT: [OK] claude 2.1.350 help
+OUT: [OK] codex 0.177.4 help
+OUT: [OK] agy 1.5.32 help
+OUT: [OK] coordinator.toml / orchestrator.toml / developer.toml / reviewer.toml / qa.toml / gate.toml
+OUT: [OK] TOML/YAML, sequence, declared scope, Orca invocation, Roadmap consistency and local links (not sandbox certification)
+EXIT: 0
+
+=== CHECK 5b: Validate agents (--cli --ready) ===
+CMD: py -3.12 -B tools/scripts/validate_agents.py --cli --ready
+OUT: [BLOCKED] coordinator/orchestrator/developer/reviewer/qa/gate: SANDBOX_UNVERIFIED: see docs/harness/hardening.md
+OUT: [BLOCKED] --ready: fail-closed until a verified runtime adapter exists (exit 2)
+EXIT: 2
+
+=== CHECK 6a: Verifier hash ===
+CMD: Get-FileHash -Algorithm SHA256 <temp>/HARNESS-INTEGRATION-001-verify-sanitization.py
+OUT: 9aef61d28f9ad1172314e27f8a5495657107044dd5df94e95d30b0fdd0b7434a
+EXIT: 0
+
+=== CHECK 6b: Verifier execution ===
+CMD: py -3.12 -I -B <temp>/HARNESS-INTEGRATION-001-verify-sanitization.py
+OUT: {"byte_identical_flag_false": true, "differs_from_original": true, "exactly_one_absolute_path_in_original": true, "file": "state.SMOKE-001-HAPPY-PATH.json", "no_residual_path_or_user_token": true, "original_sha256_matches_manifest": true, "sanitized_equals_original_with_single_substitution": true, "sanitized_sha256_matches_manifest": true, "sanitized_size_matches_manifest": true, "structural_privacy": "PASS"}
+OUT: {"byte_identical_flag_false": true, "differs_from_original": true, "exactly_one_absolute_path_in_original": true, "file": "task-SMOKE-001-HAPPY-PATH-handoff.md", "no_residual_path_or_user_token": true, "original_sha256_matches_manifest": true, "sanitized_equals_original_with_single_substitution": true, "sanitized_sha256_matches_manifest": true, "sanitized_size_matches_manifest": true, "structural_privacy": "not-json"}
+OUT: {"byte_identical_flag_false": true, "differs_from_original": true, "exactly_one_absolute_path_in_original": true, "file": "task-SMOKE-001-HAPPY-PATH-spec.md", "no_residual_path_or_user_token": true, "original_sha256_matches_manifest": true, "sanitized_equals_original_with_single_substitution": true, "sanitized_sha256_matches_manifest": true, "sanitized_size_matches_manifest": true, "structural_privacy": "not-json"}
+OUT: VERIFICATION PASS
+EXIT: 0
+
+=== CHECK 6c: harness_guard.py scan (5 individual calls) ===
+CMD: py -3.12 -B tools/scripts/harness_guard.py scan --root . --path .github/tasks/task-smoke-001-happy-path/state.SMOKE-001-HAPPY-PATH.json
+OUT: {"status": "PASS", "findings": {}}
+EXIT: 0
+
+CMD: py -3.12 -B tools/scripts/harness_guard.py scan --root . --path .github/tasks/task-smoke-001-happy-path/task-SMOKE-001-HAPPY-PATH-handoff.md
+OUT: {"status": "PASS", "findings": {}}
+EXIT: 0
+
+CMD: py -3.12 -B tools/scripts/harness_guard.py scan --root . --path .github/tasks/task-smoke-001-happy-path/task-SMOKE-001-HAPPY-PATH-spec.md
+OUT: {"status": "PASS", "findings": {}}
+EXIT: 0
+
+CMD: py -3.12 -B tools/scripts/harness_guard.py scan --root . --path .github/tasks/task-smoke-001-happy-path/sanitization-manifest.json
+OUT: {"status": "PASS", "findings": {}}
+EXIT: 0
+
+CMD: py -3.12 -B tools/scripts/harness_guard.py scan --root . --path .github/tasks/task-harness-integration-001/task-HARNESS-INTEGRATION-001-dev-report.md
+OUT: {"status": "PASS", "findings": {}}
+EXIT: 0
+
+=== CHECK 7: Scope, regressions, whitespace, deleted HARDENING files ===
+CMD: git diff --name-only HEAD
+OUT: .github/tasks/Roadmap.md
+OUT: docs/harness/closure.md
+OUT: docs/harness/hardening.md
+OUT: docs/harness/historical-migration-2026-12-15.md
+OUT: tools/scripts/test_harness_runtime.py
+EXIT: 0
+
+CMD: git status --short --untracked-files=all
+OUT: 5 modified tracked files (same as git diff --name-only HEAD)
+OUT: 21 untracked files, all under .github/tasks/task-harness-integration-001/ (context/ and dev-report) and .github/tasks/task-smoke-001-happy-path/
+EXIT: 0
+
+CMD: git diff --check
+OUT: (clean)
+EXIT: 0
+
+CMD: git diff --cached --check
+OUT: (clean)
+EXIT: 0
+
+CMD: Test-Path for deleted HARDENING files
+OUT: .github/tasks/task-HARNESS-HARDENING-dev-report.json Test-Path=False
+OUT: .github/tasks/evidence/task-HARNESS-HARDENING-cli.json Test-Path=False
+OUT: .github/tasks/task-harness-hardening Test-Path=False
+EXIT: 0
+
+CMD: git ls-files -- .github/tasks/task-HARNESS-HARDENING-dev-report.json .github/tasks/evidence/task-HARNESS-HARDENING-cli.json .github/tasks/task-harness-hardening
+OUT: (empty)
+EXIT: 0
+
+=== CHECK 8: Hermeticity of replacement test ===
+CMD: rg -n "ROOT|HARDENING" tools/scripts/test_harness_runtime.py
+OUT: matches at lines 29, 36, 43, 52, 200, 236, 803, 978
+OUT: method test_legacy_flat_fixture_is_read_unchanged_and_task_layout_is_writable spans lines 882-902 (0 matches)
+EXIT: 0
